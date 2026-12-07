@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { contato } from "@/content/site";
-import { enviarContato } from "@/lib/formsubmit";
 import styles from "./ContatoForm.module.css";
 
 type Estado = "livre" | "enviando" | "ok" | "erro";
@@ -10,7 +9,8 @@ type Estado = "livre" | "enviando" | "ok" | "erro";
 /**
  * Formulário de contato em cartão (nome, sobrenome, e-mail, empresa, segmento, cargo,
  * telefone com país, origem, mensagem e aceite de comunicações).
- * O envio sai do navegador para o FormSubmit (comercial@iungo-ai.com).
+ * Envia para contato.destino (POST JSON), hoje a rota /api/contato, que manda o e-mail.
+ * Sem destino definido, só valida e confirma.
  */
 export function ContatoForm({ ativo = true }: { ativo?: boolean }) {
   const c = contato;
@@ -20,32 +20,18 @@ export function ContatoForm({ ativo = true }: { ativo?: boolean }) {
   const enviar = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const dados = new FormData(form);
-    const texto = (nome: string) => {
-      const valor = dados.get(nome);
-      return typeof valor === "string" ? valor.trim() : "";
-    };
+    const dados = Object.fromEntries(new FormData(form).entries());
     setEstado("enviando");
-    const ok = await enviarContato({
-      nome: texto("nome"),
-      sobrenome: texto("sobrenome"),
-      email: texto("email"),
-      empresa: texto("empresa"),
-      segmento: texto("segmento"),
-      cargo: texto("cargo"),
-      pais: texto("pais"),
-      telefone: texto("telefone"),
-      origem: texto("origem"),
-      mensagem: texto("mensagem"),
-      optin: dados.get("optin") != null,
-      honey: texto("_honey"),
-    });
-    if (!ok) {
+    try {
+      if (c.destino) {
+        const r = await fetch(c.destino, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
+        if (!r.ok) throw new Error(String(r.status));
+      }
+      form.reset();
+      setEstado("ok");
+    } catch {
       setEstado("erro");
-      return;
     }
-    form.reset();
-    setEstado("ok");
   };
 
   return (
@@ -59,6 +45,8 @@ export function ContatoForm({ ativo = true }: { ativo?: boolean }) {
         </div>
       ) : (
         <form className={styles.form} onSubmit={enviar}>
+          {/* campo invisível contra robôs: pessoas não veem nem preenchem */}
+          <input name="site" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
           <input name="nome" placeholder={c.campos.nome} aria-label={c.campos.nome} autoComplete="given-name" required tabIndex={tab} />
           <input name="sobrenome" placeholder={c.campos.sobrenome} aria-label={c.campos.sobrenome} autoComplete="family-name" required tabIndex={tab} />
           <input name="email" type="email" placeholder={c.campos.email} aria-label={c.campos.email} autoComplete="email" required tabIndex={tab} />
@@ -81,27 +69,6 @@ export function ContatoForm({ ativo = true }: { ativo?: boolean }) {
             <span>{c.optin}</span>
           </label>
           <p className={`${styles.nota} ${styles.cheio}`}>{c.privacidade}</p>
-          {/*
-            Honeypot (_honey): depois dos campos reais. No desktop o gerenciador
-            de senhas preenche o primeiro input; se esse for o honeypot, o
-            FormSubmit descarta o envio. Não remover este campo.
-          */}
-          <div className={styles.honey} aria-hidden="true">
-            <label>
-              Não preencha
-              <input
-                type="text"
-                name="_honey"
-                defaultValue=""
-                tabIndex={-1}
-                autoComplete="off"
-                autoCorrect="off"
-                spellCheck={false}
-                data-lpignore="true"
-                data-1p-ignore="true"
-              />
-            </label>
-          </div>
           {estado === "erro" && <p className={`${styles.erro} ${styles.cheio}`} role="alert">{c.erro}</p>}
           <button type="submit" className={`${styles.enviar} ${styles.cheio}`} disabled={estado === "enviando"} tabIndex={tab}>
             {estado === "enviando" ? c.enviando : c.enviar}

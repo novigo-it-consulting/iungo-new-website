@@ -461,6 +461,8 @@ export const contato = {
   enviando: "Enviando...",
   sucesso: "Mensagem enviada. Em breve entraremos em contato.",
   erro: "Não foi possível enviar agora. Tente novamente em instantes.",
+  /** Para onde o formulário envia. /api/contato manda o e-mail com a configuração das variáveis de ambiente (.env.example). */
+  destino: "/api/contato",
 };
 
 /** Painel "Clientes" do menu: logos autorizados. Só entram aqui clientes com autorização. */
