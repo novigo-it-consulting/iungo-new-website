@@ -91,6 +91,11 @@
   background: #fff;
   border: 1px solid var(--iu-line);
   box-shadow: var(--iu-shadow-600);
+  /* telas baixas (notebooks): o painel nunca passa do fim da tela; o que sobrar rola dentro dele,
+     sem rolar a página por trás. 72px = altura da faixa do menu; 10px = margem acima do painel; 16px de folga embaixo */
+  max-height: calc(100dvh - 72px - 10px - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .colTitulo {
   margin: 0 0 14px;
