@@ -1,32 +1,26 @@
 {
-  "name": "iungo-website",
+  "name": "site-iungo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit --incremental false",
-    "test": "vitest run"
+    "lint": "next lint"
   },
   "dependencies": {
-    "next": "16.3.3",
-    "next-intl": "^4.14.9",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "@iungo-ui/components": "^0.2.0",
+    "next": "^15.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.186.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.3.3",
-    "eslint-plugin-sonarjs": "^4.2.2",
-    "tailwindcss": "^4",
-    "typescript": "^5",
-    "typescript-eslint": "^8.71.1",
-    "vitest": "^3.2.7"
+    "@tailwindcss/postcss": "^4.1.14",
+    "@types/node": "^20.19.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "tailwindcss": "^4.1.14",
+    "typescript": "^5.9.3"
   }
 }

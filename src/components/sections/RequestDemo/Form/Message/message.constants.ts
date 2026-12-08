@@ -1,1 +1,0 @@
-export const MESSAGE_FIELD_NAME = "message" as const;

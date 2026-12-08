@@ -1,0 +1,23 @@
+/* área da animação (orientações do README do Codex): quadrada, acima do texto, sem cortar o giro */
+.arte {
+  position: relative;
+  width: 118%;
+  margin-left: -3%;
+  aspect-ratio: 1;
+  min-width: 0;
+  isolation: isolate;
+  z-index: 2;
+}
+.arte > canvas,
+.arte > img {
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 1023px) {
+  .arte { width: min(100%, 540px); margin: 0 auto; }
+}
+
+/* notebooks e tablets deitados (1024 a 1279 px): a arte fica dentro da coluna para não ser cortada na borda da tela */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .arte { width: 100%; margin-left: 0; }
+}

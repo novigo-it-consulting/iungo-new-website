@@ -1,0 +1,52 @@
+/* mesmo fundo da Hero da home; verde do Organizer nos detalhes */
+.secao {
+  --verde: #1e9f67;
+  position: relative;
+  overflow: clip;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 100%, rgba(30, 159, 103, 0.2), transparent 70%),
+    #000d3f;
+}
+.inner {
+  box-sizing: border-box;
+  max-width: var(--iu-max);
+  margin: 0 auto;
+  padding: clamp(72px, 12vh, 128px) var(--iu-gutter) clamp(80px, 12vh, 136px);
+  text-align: center;
+}
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 8px 20px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(126, 224, 176, 0.45);
+  background: rgba(30, 159, 103, 0.12);
+  box-shadow: 0 0 24px rgba(30, 159, 103, 0.25);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+/* mesma tipografia de "A nova era do comércio digital" */
+.frase {
+  margin: 0 auto;
+  max-width: 980px;
+  font-size: clamp(30px, 3.84vw, 48px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-shadow: 0 0 10px rgba(170, 220, 255, 0.6), 0 0 26px rgba(110, 185, 255, 0.4), 0 0 48px rgba(80, 150, 255, 0.25);
+}
+
+.definicao {
+  margin: 24px auto 0;
+  max-width: 760px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+  text-wrap: pretty;
+}

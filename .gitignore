@@ -1,50 +1,29 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-!.env.example
-
-# vercel
-.vercel
-
-# typescript
+# dependências e builds
+node_modules
+.next
+out
 *.tsbuildinfo
 next-env.d.ts
 
-# audit — dependências locais e artefatos gerados
-audit/tools/node_modules/
-audit/review/
-audit/lighthouse-*.json
-audit/lighthouse-*.html
-audit/tools/changed-files.txt
-audit/tools/*.png
+# sistema
+.DS_Store
+
+# variáveis de ambiente (nunca subir)
+.env*
+!.env.example
+
+# material de trabalho que não vai para o GitHub
+referencias/
+versao-antiga/
+
+# arquivos que o site não usa mais
+lib/hero3d/
+lib/iungo-hero/iungo-hero.original.js
+public/logo-iungo.svg
+public/media/jornada.mp4
+public/media/fechamento.webp
+public/media/hero3d.glb
+public/media/hero-3d.webp
+public/media/hero3d-fallback.webp
+public/media/hero-poster.webp
+public/media/iungo-hero/models/*-objects.json

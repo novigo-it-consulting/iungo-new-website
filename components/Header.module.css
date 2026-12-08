@@ -1,0 +1,482 @@
+/* ---------- barra ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+/* fundo de vidro num pseudo-elemento: backdrop-filter no próprio header
+   prenderia a gaveta (position: fixed) dentro dele */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(1.6) blur(18px);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.solid::before {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom-color: var(--iu-line);
+  box-shadow: var(--iu-shadow-200);
+}
+.inner {
+  max-width: var(--iu-max);
+  height: var(--iu-header-h);
+  margin: 0 auto;
+  padding: 0 var(--iu-gutter);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.brand { display: inline-flex; text-decoration: none; }
+
+.nav { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
+.navItem { position: relative; }
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--iu-ink-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.navLink:hover, .navLinkAtivo { color: var(--iu-navy); background: rgba(0, 36, 174, 0.06); }
+
+.cta {
+  margin-left: auto;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--iu-navy); /* mesma cor do fundo da Hero (azul do logotipo) */
+  padding: 11px 22px;
+  border-radius: 999px;
+  transition: transform 0.2s var(--iu-ease), background 0.2s, box-shadow 0.2s;
+}
+.cta:hover { background: var(--iu-blue); transform: translateY(-1px); box-shadow: var(--iu-shadow-300); }
+
+/* ---------- mega-menu ---------- */
+.mega {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  padding: 0 var(--iu-gutter) 24px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.25s var(--iu-ease), visibility 0s 0.25s;
+}
+.megaAberto { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s, transform 0.25s var(--iu-ease); }
+.megaInner {
+  max-width: var(--iu-max);
+  margin: 10px auto 0;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  padding: 28px;
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid var(--iu-line);
+  box-shadow: var(--iu-shadow-600);
+}
+.colTitulo {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--iu-ink-3);
+}
+.colTituloEspaco { margin-top: 22px; }
+
+.missao {
+  margin: auto 0 0;
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 200; /* ExtraLight, o peso mais fino da Reddit Sans */
+  letter-spacing: 0;
+  color: var(--iu-navy);
+}
+/* título, frase, cartões e link "Conhecer" com espaços iguais entre si (margens automáticas) */
+.produtos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: auto 0 0; }
+.tituloAzul { color: var(--iu-blue); }
+.canais { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.canais li { display: flex; align-items: center; gap: 14px; padding: 9px 10px; border-radius: 12px; font-size: 16px; font-weight: 500; color: var(--iu-navy); transition: background 0.2s, color 0.2s; }
+.canais li svg { flex: none; color: var(--iu-blue); }
+.canais li:hover { background: rgba(0, 36, 174, 0.06); }
+/* vídeo Iungo Omnichannel embaixo dos canais (16:9) */
+.videoMenu {
+  position: relative;
+  margin-top: 16px;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--iu-navy);
+}
+.som {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(0, 13, 63, 0.55);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.som:hover { background: rgba(0, 13, 63, 0.85); transform: scale(1.06); }
+.videoMenu video, .videoMenu img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.videoMenu video { cursor: pointer; }
+.videoVazio {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.5);
+  background: linear-gradient(135deg, #000d3f, #0024ae);
+}
+.produto {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--iu-line);
+  text-decoration: none;
+  color: var(--iu-ink);
+  transition: background 0.2s, border-color 0.2s;
+}
+.produto:hover { background: color-mix(in srgb, var(--c) 7%, #fff); border-color: color-mix(in srgb, var(--c) 25%, transparent); }
+.produtoTxt { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.produtoTxt b { font-size: 18px; font-weight: 600; color: var(--iu-navy); }
+.produtoTxt span { font-size: 12px; line-height: 16px; color: var(--iu-ink-2); }
+.produto { position: relative; }
+.produto :global(.seta) { position: absolute; top: 14px; right: 14px; color: var(--c); opacity: 0; transform: translateX(-4px); transition: opacity 0.2s, transform 0.2s; }
+.produto:hover :global(.seta) { opacity: 1; transform: none; }
+
+.colSuite { display: flex; flex-direction: column; }
+.suiteRodape {
+  margin-top: auto;
+  padding-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--iu-ink-2);
+}
+.conhecer {
+  padding: 8px 14px;
+  border: 1px solid rgba(0, 36, 174, 0.25);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.conhecer:hover { background: rgba(0, 36, 174, 0.06); border-color: var(--iu-blue); }
+.suiteRodape a, .conhecer {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--iu-blue);
+  text-decoration: none;
+}
+.colLista { border-left: 1px solid var(--iu-line); padding-left: 28px; }
+.motores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.motores li { display: flex; gap: 12px; }
+.motores i { flex: none; width: 8px; height: 8px; border-radius: 3px; margin-top: 7px; }
+.motores b { display: block; font-size: 14px; font-weight: 600; color: var(--iu-navy); }
+.motores span span { font-size: 12px; line-height: 16px; color: var(--iu-ink-2); }
+.apoio { display: flex; flex-wrap: wrap; gap: 8px; }
+.apoioItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--iu-line);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--iu-ink);
+  transition: border-color 0.2s, background 0.2s;
+}
+.apoioItem:hover { border-color: var(--iu-blue); background: rgba(0, 36, 174, 0.04); }
+
+.destaque {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 260px;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+}
+.destaque img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--iu-ease); }
+.destaque::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 13, 63, 0) 30%, rgba(0, 13, 63, 0.78) 100%); }
+.destaque:hover img { transform: scale(1.04); }
+.destaqueTxt { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; padding: 20px; }
+.destaqueEyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.85; }
+.destaqueTxt b { font-size: 18px; line-height: 28px; font-weight: 600; }
+.destaqueLink { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; margin-top: 4px; }
+
+/* ---------- celular ---------- */
+/* ---------- painel Contato ---------- */
+.contatoInner { grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 36px 36px 36px 48px; }
+.contatoTitulo { margin: 0 0 18px; font-size: clamp(36px, 3.4vw, 48px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: var(--iu-navy); }
+.contatoTexto { margin: 0; max-width: 52ch; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--iu-ink-2); }
+/* "Quem está com a gente": logos dos clientes, pequenos, entre linhas */
+.contatoClientes { margin-top: 32px; padding: 24px 0; border-top: 1px solid var(--iu-line); border-bottom: 1px solid var(--iu-line); }
+.contatoClientesTitulo { margin: 0 0 20px; font-size: 18px; line-height: 28px; font-weight: 600; color: var(--iu-navy); }
+.contatoClientes ul { --cols: 3; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 24px; align-items: center; }
+.contatoClientes li { flex: 0 0 calc((100% - (var(--cols) - 1) * 24px) / var(--cols)); display: grid; place-items: center; height: 48px; }
+.contatoClientes img { display: block; width: var(--w, 90px); max-width: 100%; height: auto; max-height: 40px; object-fit: contain; }
+
+/* ---------- painel Quem Somos ---------- */
+/* textos do painel no peso mais fino da Reddit Sans (ExtraLight 200; a fonte não tem Thin) */
+.sobreInner .sobreLead,
+.sobreInner .sobreTexto,
+.sobreInner .sobreMissao,
+.sobreInner .sobreVisao,
+.sobreInner .crencas li,
+.gavetaSobre .sobreLead,
+.gavetaSobre .sobreTexto,
+.gavetaSobre .sobreMissao,
+.gavetaSobre .sobreVisao,
+.gavetaSobre .crencas li { font-weight: 200; }
+/* Quem Somos: todos os textos no mesmo tamanho (estilo light do manual, 16/26) */
+.sobreInner .sobreLead,
+.sobreInner .sobreTexto,
+.sobreInner .sobreMissao,
+.sobreInner .sobreVisao,
+.sobreInner .crencas li,
+.gavetaSobre .sobreLead,
+.gavetaSobre .sobreTexto,
+.gavetaSobre .sobreMissao,
+.gavetaSobre .sobreVisao,
+.gavetaSobre .crencas li { font-size: 16px; line-height: 26px; letter-spacing: 0; }
+.sobreInner { grid-template-columns: 1.15fr 1fr 0.95fr; grid-template-rows: 1fr auto; row-gap: 22px; }
+/* as colunas dividem as mesmas duas linhas: os blocos de baixo começam alinhados com "Aonde queremos chegar" */
+.sobreInner > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.sobreBase > :last-child { margin-bottom: 0; }
+.sobreInner > .sobrePrimeira { display: flex; flex-direction: column; }
+.sobreFim { margin-top: auto; }
+/* terceira coluna: a assinatura desce até a base da coluna do meio */
+.sobreInner > .crencas { display: flex; flex-direction: column; }
+.sobreInner > .crencas > .sobreBase { margin-top: auto; padding-top: 18px; }
+.sobreFim > :last-child { margin-bottom: 0; }
+/* parágrafo do primeiro quadrante no mesmo estilo das frases das outras colunas (16px, azul-marinho) */
+.sobreFim .sobreTexto { font-size: 16px; line-height: 1.4; color: var(--iu-navy); }
+.sobreBase .sobreTexto, .sobreBase .assinatura { margin-top: 0; }
+.sobreInner .colTitulo, .gavetaSobre .colTitulo { color: var(--iu-blue); }
+.sobreLead {
+  margin: -2px 0 16px;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--iu-navy);
+}
+.sobreTexto { margin: 0 0 14px; font-size: 14px; line-height: 20px; color: var(--iu-ink-2); }
+.sobreMissao { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; color: var(--iu-navy); }
+.sobreVisao { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; color: var(--iu-navy); }
+/* terceira coluna segue a identidade da segunda */
+.crencas { border-left: 1px solid var(--iu-line); padding-left: 28px; }
+.crencas ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+/* mesma tipografia das frases da coluna do meio (Nossa visão: 16px semibold) */
+.crencas li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.4; font-weight: 600; color: var(--iu-navy); }
+.crencas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--iu-blue);
+}
+.assinatura {
+  margin: 22px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--iu-blue);
+}
+
+.burger { display: none; }
+.gaveta { display: none; }
+
+@media (max-width: 1023px) {
+  .nav, .cta, .mega { display: none; }
+  .burger {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--iu-line);
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .burger span, .burger span::before, .burger span::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--iu-navy);
+    position: relative;
+    transition: transform 0.25s, background 0.2s;
+  }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { top: -6px; }
+  .burger span::after { top: 6px; }
+  .burgerX { background: transparent !important; }
+  .burgerX::before { transform: translateY(6px) rotate(45deg); }
+  .burgerX::after { transform: translateY(-6px) rotate(-45deg); }
+
+  .gaveta {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: var(--iu-header-h) 0 0 0;
+    padding: 16px var(--iu-gutter) 32px;
+    background: #fff;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.25s, visibility 0s 0.25s;
+  }
+  .gavetaAberta { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s, transform 0.25s; }
+  .gavetaSuite summary, .gavetaLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 4px;
+    border-bottom: 1px solid var(--iu-line);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--iu-navy);
+    text-decoration: none;
+    list-style: none;
+    cursor: pointer;
+  }
+  .gavetaSuite summary::-webkit-details-marker { display: none; }
+  .gavetaSuite[open] summary svg { transform: rotate(180deg); }
+  .gavetaSobre { display: flex; flex-direction: column; gap: 20px; padding: 16px 0 20px; border-bottom: 1px solid var(--iu-line); }
+  .gavetaSobre .colLista, .gavetaSobre .crencas { border-left: 0; padding-left: 0; }
+  .contatoInner { grid-template-columns: 1fr; padding: 0; gap: 24px; }
+  .contatoClientes ul { --cols: 3; }
+  .gavetaProdutos { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--iu-line); }
+  .gavetaProdutos a { display: flex; align-items: center; gap: 12px; padding: 10px 4px; text-decoration: none; }
+  .gavetaProdutos b { display: block; font-size: 16px; color: var(--iu-navy); }
+  .gavetaProdutos span span { font-size: 13px; color: var(--iu-ink-2); }
+  .gavetaCta {
+    margin-top: 24px;
+    text-align: center;
+    padding: 16px;
+    border-radius: 999px;
+    background: var(--iu-navy);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+/* ---------- Quem Somos: blocos em cartões (mesmo contorno dos produtos da Suite) ---------- */
+.sobreInner { grid-template-columns: 1.15fr 1fr 0.95fr; grid-template-rows: auto; align-items: start; column-gap: 16px; row-gap: 16px; }
+.sobreInner > div { display: flex; flex-direction: column; gap: 16px; grid-row: auto; }
+.sobreInner > .crencas, .gavetaSobre .crencas { border-left: 0; padding-left: 0; }
+.sobreCol { display: flex; flex-direction: column; gap: 16px; }
+.sobreBloco { padding: 16px 20px 18px; border: 1px solid var(--iu-line); border-radius: 16px; }
+.sobreBloco .colTitulo { margin-top: 0; }
+.sobreBloco .sobreTexto, .sobreBloco .sobreMissao, .sobreBloco .sobreVisao { margin: 0; color: var(--iu-navy); }
+/* duas linhas: imagem na 1ª linha (junto com Nossa missão), Quem somos na 2ª (junto com Nossa visão); Nossos valores ocupa as duas */
+.sobreInner { grid-template-rows: auto auto; align-items: stretch; }
+.sobreInner > .sobreCol:nth-child(1) { grid-column: 1; grid-row: 2; }
+.sobreInner > .sobreCol:nth-child(1) > .sobreBloco { flex: 1; }
+.sobreInner > .sobreCol:nth-child(2) { display: contents; }
+.sobreInner > .sobreCol:nth-child(2) > .sobreBloco:nth-child(1) { grid-column: 2; grid-row: 1; }
+.sobreInner > .sobreCol:nth-child(2) > .sobreBloco:nth-child(2) { grid-column: 2; grid-row: 2; }
+.sobreInner > .sobreCol:nth-child(3) { grid-column: 3; grid-row: 1 / span 2; }
+.sobreInner > .sobreCol:nth-child(3) > .sobreBloco { flex: 1; }
+/* conteúdo de cada cartão centralizado na vertical: espaço em branco igual em cima e embaixo */
+.sobreInner .sobreBloco { display: flex; flex-direction: column; justify-content: center; }
+
+/* desktop: logo alinhado com a linha azul vertical da Hero; Login à mesma distância da borda direita
+   que o logo está da borda esquerda; menu centralizado entre os dois */
+@media (min-width: 1024px) {
+  .inner {
+    max-width: var(--iu-max);
+    display: flex;
+    justify-content: space-between; /* mesmo espaço do logo ao menu e do menu ao Login */
+    gap: 24px;
+  }
+  .brand { justify-self: start; }
+  .nav { margin-left: 0; justify-self: center; }
+  .cta {
+    margin-left: 0;
+    /* sem margem extra: a borda direita do Login fica no fim do conteúdo, espelhando o logo */
+    margin-right: 0;
+  }
+}
+
+/* Nossos valores: nome do valor em destaque, descrição embaixo */
+.valorNome { display: block; font-weight: 600; color: var(--iu-navy); }
+.sobreInner .crencas ul, .gavetaSobre .crencas ul { gap: 16px; }
+
+/* Quem Somos: imagem. Desktop: acima de "Quem somos" (coluna 1, linha 1), cortando um pouco em cima e embaixo.
+   Celular (gaveta): primeiro container, com a imagem inteira. */
+.sobreImagem { position: relative; overflow: hidden; border: 1px solid var(--iu-line); border-radius: 16px; }
+.sobreImagem img { display: block; width: 100%; height: auto; }
+.sobreInner > .sobreImagem { display: block; grid-column: 1; grid-row: 1; min-height: 0; }
+.sobreInner > .sobreImagem img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.gavetaSobre .sobreImagem { order: -1; flex: none; }
+
+/* ---------- Clientes: grade de logos autorizados ---------- */
+.clientesInner { display: flex; flex-direction: column; gap: 20px; }
+.clientesTopo { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.clientesTopo .colTitulo { margin: 0; }
+/* painel Demos: os seis produtos em 3 colunas */
+.demosGrade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.clientesTexto { margin: 0; font-size: 14px; line-height: 20px; color: var(--iu-ink-2); }
+/* flex centralizado: quando a última linha não fecha, os logos dela ficam no centro */
+.clientesGrade { --cols: 3; --gap: 16px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.clientesGrade > li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
+.clienteLogo {
+  display: grid; place-items: center; aspect-ratio: 3 / 1; padding: 16px 20px;
+  border: 1px solid var(--iu-line); border-radius: 16px; background: #fff;
+}
+.clienteLogo img { --k: 1; display: block; width: calc(var(--w, 120px) * var(--k)); max-width: 100%; height: auto; max-height: calc(60px * var(--k)); object-fit: contain; }
+.clienteReservado { background: var(--iu-bg); border-style: dashed; color: var(--iu-ink-3, #8a92a0); font-size: 13px; }
+.gavetaClientes { display: flex; flex-direction: column; gap: 14px; padding: 4px 0 12px; }
+.gavetaClientes .clientesTopo { flex-direction: column; gap: 4px; }
+.gavetaClientes .clientesGrade { --cols: 3; --gap: 8px; }
+.gavetaClientes .clienteLogo { aspect-ratio: 2 / 1; padding: 10px; border-radius: 12px; }
+.gavetaClientes .clienteLogo img { --k: 0.55; }
+.gavetaClientes .colTitulo { display: none; }

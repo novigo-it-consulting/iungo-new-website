@@ -1,0 +1,31 @@
+# Iungo
+
+> A Iungo é uma empresa de inteligência artificial que potencializa vendas por meio da hiperpersonalização em todos os canais digitais. Seu produto é a Iungo Omni Suite: três motores de IA, seis soluções, uma única plataforma.
+
+A Iungo faz parte do Grupo Novigo. O site está em português do Brasil.
+
+## Iungo Omni Suite
+
+A Iungo Omni Suite é uma plataforma de inteligência artificial que contextualiza o catálogo de produtos e personaliza a comunicação com cada cliente em todos os canais digitais: e-mail, SMS, WhatsApp, redes sociais e assistentes de IA.
+
+### Três motores de IA
+
+- Semântico: entende cada produto, como notas olfativas, tipo de pele, ativos, tons e benefícios.
+- Comportamental: entende cada pessoa, com propensão e intenção a partir do comportamento real.
+- Orquestração de jornadas: entende o momento, quando, por qual canal e por meio de quem falar.
+
+### Seis soluções
+
+- [Iungo Organizer](https://www.iungo-ai.com/organizer): catálogo de ofertas com IA. PIM com inteligência artificial que organiza, enriquece e prepara o catálogo de produtos para ser distribuído em sites, marketplaces e assistentes de IA, com publicação em vários canais ao mesmo tempo.
+- [Iungo Collect](https://www.iungo-ai.com/collect): plataforma de dados de clientes (CDP). Junta as compras na loja, a navegação no site e no app e as conversas no WhatsApp em um perfil 360 de cada cliente, atualizado a cada clique e com consentimento, e alimenta os outros produtos da Iungo Omni Suite.
+- Iungo Hyper-Personalization: motor comportamental.
+- [Iungo Engagement](https://www.iungo-ai.com/engagement): plataforma de engajamento de clientes. Leva a oferta certa a cada cliente, no momento certo, por e-mail, SMS, WhatsApp e mídias sociais, com réguas automáticas e a receita de cada campanha medida.
+- Iungo Advisor: atendimento e venda guiada por IA.
+- Iungo Concierge: e-commerce simplificado.
+
+## Páginas
+
+- [Home](https://www.iungo-ai.com/): visão geral da Iungo Omni Suite.
+- [Iungo Organizer](https://www.iungo-ai.com/organizer): o que o Organizer faz em cada etapa e tour pelo dashboard.
+- [Iungo Collect](https://www.iungo-ai.com/collect): o que o Collect faz em cada etapa, vídeo de apresentação e tour pelo dashboard.
+- [Iungo Engagement](https://www.iungo-ai.com/engagement): o que o Engagement faz em cada etapa e tour pelo dashboard.

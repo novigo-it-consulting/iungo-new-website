@@ -1,0 +1,17 @@
+/* margem igual em todos os lados; o vídeo ocupa quase a tela toda */
+.secao {
+  --m: clamp(12px, 2vw, 32px);
+  background: #fff;
+  padding: var(--m);
+  display: grid;
+  place-items: center;
+}
+.video {
+  display: block;
+  width: min(100%, calc((100svh - var(--iu-header-h) - 2 * var(--m)) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: clamp(16px, 2vw, 28px);
+  background: #000d3f;
+  box-shadow: var(--iu-shadow-700);
+}

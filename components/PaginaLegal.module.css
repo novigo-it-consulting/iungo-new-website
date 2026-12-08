@@ -1,0 +1,50 @@
+.pagina {
+  max-width: var(--iu-max);
+  margin: 0 auto;
+  padding: calc(var(--iu-header-h) + 72px) var(--iu-gutter) 96px;
+}
+
+/* topo: etiqueta, título, introdução e data */
+.topo { padding-bottom: 48px; border-bottom: 1px solid var(--iu-line); }
+.topo > * { max-width: 760px; }
+.eyebrow {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
+  background: var(--iu-quantum, #C0D9FD); color: var(--iu-blue);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase;
+}
+.titulo { margin: 20px 0 16px; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: var(--iu-navy); }
+.intro { margin: 0; font-size: 18px; line-height: 28px; color: var(--iu-ink-2); }
+.atualizacao { margin: 16px 0 0; font-size: 14px; color: var(--iu-ink-2); }
+
+/* corpo: sumário fixo à esquerda, texto à direita */
+.corpo { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 64px; margin-top: 48px; align-items: start; }
+.sumario { position: sticky; top: calc(var(--iu-header-h) + 24px); }
+.sumarioTitulo { margin: 0 0 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--iu-blue); }
+.sumario ol { list-style: none; margin: 0 0 0 -12px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.sumario a {
+  display: block; padding: 6px 12px; border-radius: 10px;
+  font-size: 14px; line-height: 20px; color: var(--iu-ink-2); text-decoration: none;
+}
+.sumario a:hover { background: var(--iu-bg); color: var(--iu-navy); }
+
+.secoes { max-width: 760px; display: flex; flex-direction: column; gap: 40px; }
+.secao { scroll-margin-top: calc(var(--iu-header-h) + 24px); }
+.secao h2 {
+  display: flex; align-items: baseline; gap: 12px;
+  margin: 0 0 14px; font-size: 22px; line-height: 30px; font-weight: 600; color: var(--iu-navy);
+}
+.num { font-size: 13px; font-weight: 600; color: var(--iu-blue); font-variant-numeric: tabular-nums; }
+.secao p { margin: 0 0 12px; font-size: 16px; line-height: 26px; color: var(--iu-ink-2); }
+.secao ul { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.secao li { position: relative; padding-left: 20px; font-size: 16px; line-height: 26px; color: var(--iu-ink-2); }
+.secao li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 6px; height: 6px; border-radius: 99px; background: var(--iu-blue); }
+.secao > :last-child { margin-bottom: 0; }
+
+/* trecho a preencher pelo jurídico */
+.pendente { background: #FFF1C2; color: var(--iu-ink); border-radius: 4px; padding: 0 4px; }
+
+@media (max-width: 1023px) {
+  .pagina { padding-top: calc(var(--iu-header-h) + 40px); }
+  .corpo { grid-template-columns: 1fr; gap: 32px; }
+  .sumario { position: static; padding: 16px; border: 1px solid var(--iu-line); border-radius: 16px; }
+}

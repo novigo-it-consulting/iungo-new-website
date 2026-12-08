@@ -1,0 +1,52 @@
+.secao { background: #fff; }
+.inner {
+  box-sizing: border-box;
+  max-width: calc(1100px + 2 * var(--iu-gutter));
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 104px) var(--iu-gutter) clamp(72px, 10vw, 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+/* botão contorno, tamanho Large do manual (34px) */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--iu-blue);
+  background: #fff;
+  color: var(--iu-blue);
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.botao:hover { background: #eef3ff; }
+.botao:focus-visible { outline: none; box-shadow: 0 0 0 3px #c0d9fd; }
+.moldura {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 30px;
+  background: var(--iu-bg);
+  border: 1px solid var(--iu-line);
+}
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  background: #f3f5fa;
+  object-fit: cover;
+}
+@media (max-width: 599px) {
+  .moldura { padding: 6px; border-radius: 20px; }
+  .video { border-radius: 15px; }
+}

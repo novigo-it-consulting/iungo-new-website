@@ -1,0 +1,93 @@
+/* Páginas de produto (Hyper-Personalization, Advisor, Concierge): mesmo visual das páginas do Organizer, Collect e Engagement.
+   As cores de cada produto chegam por variáveis: --brilho, --borda, --fundo, --sombra (abertura) e --cor (marcadores). */
+
+/* Seção 1: mesmo fundo da Hero da home, com o brilho da cor do produto */
+.abertura {
+  position: relative;
+  overflow: clip;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 100%, var(--brilho), transparent 70%),
+    #000d3f;
+}
+.aberturaInner {
+  box-sizing: border-box;
+  max-width: var(--iu-max);
+  margin: 0 auto;
+  padding: clamp(72px, 12vh, 128px) var(--iu-gutter) clamp(80px, 12vh, 136px);
+  text-align: center;
+}
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 8px 20px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--fundo);
+  box-shadow: 0 0 24px var(--sombra);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+/* mesma tipografia de "A nova era do comércio digital" */
+.frase {
+  margin: 0 auto;
+  max-width: 980px;
+  font-size: clamp(30px, 3.84vw, 48px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-shadow: 0 0 10px rgba(170, 220, 255, 0.6), 0 0 26px rgba(110, 185, 255, 0.4), 0 0 48px rgba(80, 150, 255, 0.25);
+}
+.definicao {
+  margin: 24px auto 0;
+  max-width: 760px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+  text-wrap: pretty;
+}
+
+/* Seção 2: o que o produto faz em cada etapa */
+.recursos { background: var(--iu-bg); border-top: 1px solid var(--iu-line); }
+.recursosInner {
+  box-sizing: border-box;
+  max-width: var(--iu-max);
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 104px) var(--iu-gutter) clamp(72px, 10vw, 120px);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+.categoria {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px;
+  text-transform: uppercase; color: #46535f;
+}
+.titulo { margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.6px; color: var(--iu-navy); }
+.texto { margin: 0; max-width: 420px; font-size: 16px; line-height: 26px; font-weight: 300; color: var(--iu-ink-2); }
+/* cards na altura do próprio conteúdo, empilhados em colunas (como nos modais): sem espaço vazio nos cards curtos */
+.grade { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 16px; }
+.grade > .bloco { break-inside: avoid; margin-bottom: 16px; }
+.bloco { background: #fff; border: 1px solid var(--iu-line); border-radius: 16px; padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 12px; }
+.blocoTopo { display: flex; align-items: baseline; gap: 10px; }
+.num { font-size: 12px; line-height: 16px; font-weight: 600; color: #46535f; font-variant-numeric: tabular-nums; }
+.nome { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--iu-navy); }
+.itens { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.itens li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 300; color: var(--iu-ink-2); }
+.ponto { flex: none; width: 5px; height: 5px; border-radius: 99px; background: var(--cor); margin-top: 8px; }
+@media (max-width: 1023px) {
+  .topo { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .grade { columns: 2; }
+}
+@media (max-width: 599px) {
+  .grade { columns: 1; }
+  .grade > .bloco { margin-bottom: 12px; }
+  .bloco { padding: 16px 16px 18px; }
+}

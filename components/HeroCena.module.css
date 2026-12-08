@@ -1,0 +1,141 @@
+/* palco parado (recebe o hover); a cena dentro dele gira */
+.palco {
+  width: min(100%, 600px);
+  perspective: 1400px;
+  isolation: isolate;
+  outline: none;
+  cursor: default;
+}
+.cena {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.palco:hover .cena,
+.palco:focus-visible .cena { transform: rotateY(-45deg); }
+
+.camada {
+  position: absolute;
+  transform: translateZ(var(--z));
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.camada img {
+  display: block;
+  backface-visibility: hidden;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+/* ---------- o que acontece com o hover ---------- */
+
+/* gráfico: a linha se desenha da esquerda para a direita */
+.palco:hover .desenhar img,
+.palco:focus-visible .desenhar img { animation: desenhar 3s cubic-bezier(0.6, 0, 0.3, 1) 0.3s infinite; }
+@keyframes desenhar {
+  0% { clip-path: inset(0 100% 0 0); }
+  45%, 85% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); opacity: 0.4; }
+}
+
+/* barras (gráfico e pessoas) crescem a partir da base, uma depois da outra */
+.crescer img { transform-origin: 50% 100%; }
+.palco:hover .crescer img,
+.palco:focus-visible .crescer img { animation: crescer 3s cubic-bezier(0.34, 1.5, 0.5, 1) calc(0.3s + var(--o) * 0.15s) infinite; }
+@keyframes crescer {
+  0% { transform: scaleY(0.55); }
+  35%, 85% { transform: scaleY(1); }
+  100% { transform: scaleY(0.55); }
+}
+
+/* cabeças das pessoas descem e sobem junto com a sua barra */
+.palco:hover .pular img,
+.palco:focus-visible .pular img { animation: pular 3s cubic-bezier(0.34, 1.5, 0.5, 1) calc(0.3s + var(--o) * 0.15s) infinite; }
+@keyframes pular {
+  0% { transform: translateY(var(--desce)); }
+  35%, 85% { transform: translateY(0); }
+  100% { transform: translateY(var(--desce)); }
+}
+
+/* perfil: avatar respira com um brilho */
+.palco:hover .respirar img,
+.palco:focus-visible .respirar img { animation: respirar 2.4s ease-in-out calc(var(--o) * 0.12s) infinite; }
+@keyframes respirar {
+  0%, 100% { transform: scale(1); filter: none; }
+  50% { transform: scale(1.08); filter: brightness(1.3); }
+}
+
+/* linhas de texto são "digitadas" */
+.palco:hover .digitar img,
+.palco:focus-visible .digitar img { animation: digitar 3s steps(14, end) calc(0.3s + var(--o) * 0.35s) infinite; }
+@keyframes digitar {
+  0% { clip-path: inset(0 100% 0 0); }
+  40%, 100% { clip-path: inset(0 0 0 0); }
+}
+
+/* lista: cada caixa é marcada com um "pop" e acende */
+.palco:hover .marcar img,
+.palco:focus-visible .marcar img { animation: marcar 3s ease-out calc(0.4s + var(--o) * 0.35s) infinite; }
+@keyframes marcar {
+  0%, 100% { transform: scale(1); filter: none; }
+  10% { transform: scale(0.8); }
+  22% { transform: scale(1.15); filter: brightness(1.6); }
+  40% { transform: scale(1); filter: brightness(1.3); }
+}
+
+/* moeda do cliente: flutua sobre o funil e uma cópia dela cai para dentro, em sequência */
+.fantasma { position: absolute; inset: 0; opacity: 0; }
+.palco:hover .cair img:first-child,
+.palco:focus-visible .cair img:first-child { animation: flutuar 2.6s ease-in-out 0.6s infinite; }
+.palco:hover .cair .fantasma,
+.palco:focus-visible .cair .fantasma { animation: cair 2.6s cubic-bezier(0.55, 0, 0.7, 1) 0.6s infinite; }
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6%); filter: brightness(1.3); }
+}
+@keyframes cair {
+  0%, 20% { transform: translateY(0) scale(1); opacity: 0; }
+  30% { opacity: 0.85; }
+  80% { transform: translateY(120%) scale(0.45); opacity: 0; }
+  100% { transform: translateY(120%) scale(0.45); opacity: 0; }
+}
+
+/* funil e pedestal pulsam com luz */
+.palco:hover .girarLuz img,
+.palco:focus-visible .girarLuz img { animation: luz 2.6s ease-in-out 0.6s infinite; }
+.palco:hover .pulsar img,
+.palco:focus-visible .pulsar img { animation: luz 2.6s ease-in-out 1.6s infinite; }
+@keyframes luz {
+  0%, 100% { filter: none; }
+  50% { filter: brightness(1.35); }
+}
+
+/* alvo: ondas saindo do centro quando o cliente "converte" */
+.onda::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 70%;
+  aspect-ratio: 3.2 / 1;
+  border: 2px solid rgba(120, 225, 255, 0.9);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.3);
+  opacity: 0;
+}
+.palco:hover .onda::after,
+.palco:focus-visible .onda::after { animation: onda 2.6s ease-out 1.8s infinite; }
+@keyframes onda {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cena { transition: none; }
+  .palco:hover .cena, .palco:focus-visible .cena { transform: rotateY(-20deg); }
+  .palco *, .palco *::after { animation: none !important; }
+}

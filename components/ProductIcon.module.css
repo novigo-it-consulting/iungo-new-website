@@ -1,0 +1,34 @@
+.wrap {
+  --s: 48px;
+  --on: 1;
+  position: relative;
+  display: inline-block;
+  width: var(--s);
+  height: var(--s);
+  flex: none;
+  vertical-align: middle;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  line-height: 0;
+}
+.layer :global(svg) {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gray { opacity: calc(1 - var(--on)); }
+.color { opacity: var(--on); }
+.fallback {
+  display: grid;
+  place-items: center;
+  border-radius: 22%;
+  color: #fff;
+  font: 600 calc(var(--s) * 0.5) / 1 var(--font-reddit), system-ui, sans-serif;
+  line-height: 1;
+}
+.fallback.gray { background: #8b929e; }
+.png { width: 100%; height: 100%; object-fit: contain; }
+.semCor { filter: grayscale(1) brightness(1.1); }

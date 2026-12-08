@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* =========================================================
+   Iungo · tokens do site
+   Cores vindas da biblioteca @iungo-ui/components 0.2.0.
+   Fundo claro. Fonte Reddit Sans (carregada no layout).
+   ========================================================= */
+@theme {
+  --color-iu-navy: #000d3f;
+  --color-iu-blue: #0024ae;
+  --color-iu-blue-soft: #f0f4ff;
+  --color-iu-ink: #131927;
+  --color-iu-ink-2: #4a5260;
+  --color-iu-ink-3: #8b929e;
+  --color-iu-line: #e5e7ea;
+  --color-iu-bg: #f9f9fb;
+
+  --color-iu-quantum: #c0d9fd;
+  --color-iu-logo-grey: #96989a;
+
+  /* cores dos 6 produtos (manual de marca) */
+  --color-organizer: #1e9f67;
+  --color-collect: #5b6c7c;
+  --color-hyper-personalization: #3b37c0;
+  --color-engagement: #a72121;
+  --color-advisor: #0078aa;
+  --color-concierge: #c84f04;
+
+  --font-sans: var(--font-reddit), "Reddit Sans", system-ui, sans-serif;
+}
+
+:root {
+  --iu-navy: #000d3f;
+  --iu-blue: #0024ae;
+  --iu-ink: #131927;
+  --iu-ink-2: #4a5260;
+  --iu-ink-3: #8b929e;
+  --iu-line: #e5e7ea;
+  --iu-bg: #f9f9fb;
+  --iu-quantum: #c0d9fd;
+  --iu-disabled: #9ea2ae;
+  --iu-danger: #c84f04;
+  --iu-success: #1e9f67;
+  /* cores dos produtos para uso em var() (o @theme só gera as usadas por classes) */
+  --iu-organizer: #1e9f67;
+  --iu-collect: #5b6c7c;
+  --iu-hyper-personalization: #3b37c0;
+  --iu-engagement: #a72121;
+  --iu-advisor: #0078aa;
+  --iu-concierge: #c84f04;
+  /* sombras do manual (escala 100 a 800) */
+  --iu-shadow-200: 0 8px 8px -4px #13192714, 0 4px 6px -4px #1319271f;
+  --iu-shadow-300: 0 8px 16px -6px #13192714, 0 6px 8px -6px #1319271f;
+  --iu-shadow-600: 0 12px 42px -4px #1319271f, 0 8px 18px -6px #1319271f;
+  --iu-shadow-700: 0 14px 64px -4px #1319271f, 0 8px 22px -6px #1319271f;
+  --iu-shadow-800: 0 18px 88px -4px #13192724, 0 8px 28px -6px #1319271f;
+  --iu-header-h: 72px;
+  --iu-gutter: clamp(20px, 4vw, 56px);
+  --iu-max: 1240px;
+  --iu-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--iu-ink);
+  font-family: var(--font-reddit), "Reddit Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

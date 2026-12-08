@@ -1,0 +1,396 @@
+.hero {
+  position: relative;
+  overflow-x: clip; /* corta só na horizontal: a arte 3D pode passar das bordas da coluna */
+  overflow-y: visible;
+  color: #fff;
+  /* azul do logotipo da Iungo */
+  background: #000d3f;
+}
+.brilho {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 30% at 50% 22%, rgba(120, 170, 255, 0.35), transparent 70%),
+    radial-gradient(ellipse 50% 25% at 50% 78%, rgba(90, 160, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 20% at 8% 100%, rgba(0, 120, 170, 0.35), transparent 70%);
+}
+
+/* uma tela só: frase à esquerda, vídeo à direita */
+.hero {
+  min-height: calc(100svh - var(--iu-header-h));
+  display: flex;
+  align-items: center;
+}
+.inner {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--iu-max);
+  margin: 0 auto;
+  padding: clamp(32px, 6vh, 72px) var(--iu-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+}
+/* o texto ocupa a altura da ilustração: frases no meio, botões alinhados ao fundo dela */
+.texto {
+  text-align: left;
+  position: relative;
+  z-index: 1;
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+}
+.texto > .meio { grid-row: 2; }
+.texto > .ctas { grid-row: 3; align-self: end; margin-bottom: 10px; } /* compensa o brilho transparente embaixo da base da ilustração */
+.eyebrow {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: default;
+  transition: border-color 0.3s, background 0.3s, letter-spacing 0.4s var(--iu-ease);
+}
+/* faixa de luz que atravessa a tag */
+.eyebrow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.eyebrow i { position: relative; flex: none; }
+/* onda que sai do ponto verde */
+.eyebrow i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid #7ee0b0;
+  opacity: 0;
+}
+.eyebrow:hover {
+  border-color: rgba(126, 224, 176, 0.6);
+  background: rgba(126, 224, 176, 0.1);
+  letter-spacing: 0.14em;
+}
+.eyebrow:hover::after { animation: faixa 0.9s var(--iu-ease); }
+.eyebrow:hover i::after { animation: onda 1.2s ease-out infinite; }
+@keyframes faixa { to { left: 120%; } }
+@keyframes onda {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+.midia { margin: 0; min-width: 0; }
+
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #7ee0b0; box-shadow: 0 0 12px #7ee0b0; }
+/* Frase principal: H2 Headline ampliado em 20% (48/57.6), espaçamento 0 (reduz em telas menores) */
+.titulo {
+  margin: 0;
+  font-size: clamp(33.6px, 3.84vw, 48px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+/* H1 só para buscadores e leitores de tela (o selo visível saiu do Hero) */
+.h1Oculto { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* selo "Hipercontextualização": pílula de vidro com ponto verde e luz que passa no hover */
+.selo {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 26px;
+  padding: 12px 24px 12px 19px;
+  border-radius: 999px;
+  border: 1px solid rgba(111, 216, 255, 0.45);
+  background: rgba(111, 216, 255, 0.08);
+  box-shadow: 0 0 24px rgba(63, 184, 232, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: #fff;
+  cursor: default;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.seloSep { font-style: normal; opacity: 0.55; margin: 0 2px; }
+.selo i {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7ee0b0;
+  box-shadow: 0 0 14px #7ee0b0;
+}
+.selo i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid #7ee0b0;
+  opacity: 0;
+}
+.selo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.selo:hover { border-color: rgba(111, 216, 255, 0.8); background: rgba(111, 216, 255, 0.14); box-shadow: 0 0 32px rgba(63, 184, 232, 0.35); }
+.selo:hover::after { animation: faixa 0.9s var(--iu-ease); }
+.selo:hover i::after { animation: onda 1.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .selo:hover::after, .selo:hover i::after { animation: none; }
+}
+
+/* traço vertical à esquerda, do título até a frase de apoio */
+.bloco {
+  position: relative;
+  padding-left: 17px;
+}
+.bloco::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #6fd8ff, #0078aa);
+}
+/* Frase de apoio: B3 Body ampliado em 20% (16.8/24) */
+.apoio {
+  margin: 14px 0 0;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+}
+/* frase principal com brilho azul claro fixo atrás das letras, sem animação */
+.titulo {
+  cursor: default;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(170, 220, 255, 0.85), 0 0 26px rgba(110, 185, 255, 0.6), 0 0 48px rgba(80, 150, 255, 0.35);
+}
+.palavra { display: inline-block; white-space: nowrap; }
+.letra { display: inline-block; }
+.sub {
+  margin: 24px auto 0;
+  max-width: 56ch;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+.ctas { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; }
+.primario, .secundario {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 999px;
+  transition: transform 0.3s var(--iu-ease), color 0.35s, box-shadow 0.3s;
+}
+.primario:active, .secundario:active { transform: scale(0.97); }
+
+/* principal: o azul preenche o botão a partir do mouse e a seta entra */
+.primario { background: #fff; color: var(--iu-navy); padding-right: 16px; }
+.primario::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(100deg, #0024ae, #2f6bff 60%, #6fb6ff);
+  clip-path: circle(0% at 0% 50%);
+  transition: clip-path 0.55s var(--iu-ease);
+}
+.primario:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(47, 107, 255, 0.45); }
+.primario:hover::before { clip-path: circle(150% at 0% 50%); }
+.seta {
+  display: inline-grid;
+  place-items: center;
+  width: 0;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: width 0.35s var(--iu-ease), opacity 0.3s, transform 0.35s var(--iu-ease);
+}
+.primario:hover .seta { width: 14px; opacity: 1; transform: none; }
+
+/* secundário: borda de luz girando ao redor e o play pulsa */
+@property --giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.secundario { color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
+.secundario::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--giro), transparent 0deg, #7ee0b0 70deg, #6fb6ff 140deg, transparent 220deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.secundario:hover { border-color: transparent; background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); box-shadow: 0 0 24px rgba(111, 182, 255, 0.35); }
+.secundario:hover::before { opacity: 1; animation: giro 1.6s linear infinite; }
+.secundario svg { transition: transform 0.4s var(--iu-ease); }
+.secundario:hover svg { transform: scale(1.18); animation: pulso 1.2s ease-in-out infinite; }
+@keyframes giro { to { --giro: 360deg; } }
+@keyframes pulso { 50% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow:hover::after, .eyebrow:hover i::after, .secundario:hover::before, .secundario:hover svg { animation: none; }
+}
+
+.midia { display: block; position: relative; z-index: 2; }
+
+@media (max-width: 1023px) {
+  .hero { min-height: 0; }
+  .inner { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 56px; gap: 40px; }
+  .texto { display: block; }
+}
+
+/* =====================================================================
+   ABERTURA: entrada única ao carregar, no estilo dos títulos de abertura
+   de filmes de ficção científica (≈ 3,4 s no total)
+   ===================================================================== */
+.palavraApoio { display: inline-block; }
+.flare { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. selo: surge com letras abertas que se fecham e um clarão (0,2–1,1 s) */
+  .abertura .selo {
+    animation: ab-selo 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+  .abertura .selo span { animation: ab-tracking 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+  .abertura .selo i { animation: ab-ponto 0.9s ease-out 0.5s both; }
+
+  /* 2. traço vertical desce com uma cabeça de luz (0,7–1,5 s) */
+  .abertura .bloco::before {
+    transform-origin: top;
+    animation: ab-traco 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.7s both;
+  }
+
+  /* 3. título: cada letra se materializa do desfoque, grande e muito brilhante,
+        e assenta no tamanho final (1,0–2,4 s) */
+  .abertura .titulo .letra {
+    animation: ab-letra 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(1s + var(--i) * 38ms);
+  }
+
+  /* 4. reflexo de luz horizontal cortando o título (2,3–3,0 s) */
+  .abertura .flare {
+    display: block;
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: 0;
+    height: calc(clamp(33.6px, 3.84vw, 48px) * 2.4);
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95) 50%, transparent) no-repeat,
+      linear-gradient(90deg, transparent, rgba(110, 190, 255, 0.35) 50%, transparent) no-repeat;
+    background-size: 45% 2px, 70% 34px;
+    background-position: -70% 50%, -90% 50%;
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: ab-flare 0.9s cubic-bezier(0.65, 0, 0.35, 1) 2.25s both;
+  }
+
+  /* 5. frase de apoio "decodificada" palavra a palavra (2,4–3,3 s) */
+  .abertura .palavraApoio {
+    animation: ab-palavra 0.6s ease-out both;
+    animation-delay: calc(2.4s + var(--w) * 40ms);
+  }
+
+  /* 6. botão sobe e acende por último (3,1–3,8 s) */
+  .abertura .ctas { animation: ab-sobe 0.8s cubic-bezier(0.16, 1, 0.3, 1) 3.1s both; }
+}
+
+@keyframes ab-selo {
+  0% { opacity: 0; transform: scale(0.82); filter: blur(10px) brightness(2.2); }
+  55% { opacity: 1; filter: blur(0) brightness(1.8); box-shadow: 0 0 60px rgba(111, 216, 255, 0.7); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes ab-tracking {
+  0% { letter-spacing: 0.6em; opacity: 0; }
+  100% { letter-spacing: 0; opacity: 1; }
+}
+@keyframes ab-ponto {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.8); box-shadow: 0 0 24px #7ee0b0; }
+  100% { transform: scale(1); }
+}
+@keyframes ab-traco {
+  0% { transform: scaleY(0); box-shadow: 0 0 0 rgba(111, 216, 255, 0); }
+  70% { box-shadow: 0 0 18px rgba(111, 216, 255, 0.9); }
+  100% { transform: scaleY(1); box-shadow: 0 0 0 rgba(111, 216, 255, 0); }
+}
+@keyframes ab-letra {
+  0% {
+    opacity: 0;
+    transform: translateY(0.12em) scale(1.9);
+    filter: blur(14px);
+    text-shadow: 0 0 30px rgba(170, 220, 255, 1), 0 0 60px rgba(110, 185, 255, 1);
+  }
+  45% {
+    opacity: 1;
+    filter: blur(0);
+    color: #ffffff;
+    text-shadow: 0 0 16px rgba(220, 240, 255, 1), 0 0 40px rgba(130, 200, 255, 1), 0 0 90px rgba(80, 150, 255, 0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    text-shadow: 0 0 10px rgba(170, 220, 255, 0.85), 0 0 26px rgba(110, 185, 255, 0.6), 0 0 48px rgba(80, 150, 255, 0.35);
+  }
+}
+@keyframes ab-flare {
+  0% { opacity: 0; background-position: -70% 50%, -90% 50%; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; background-position: 170% 50%, 190% 50%; }
+}
+@keyframes ab-palavra {
+  0% { opacity: 0; filter: blur(6px); transform: translateY(6px); color: #9fe3ff; }
+  60% { opacity: 1; filter: blur(0); color: #d8f3ff; }
+  100% { opacity: 1; transform: none; color: rgba(255, 255, 255, 0.72); }
+}
+@keyframes ab-sobe {
+  0% { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
