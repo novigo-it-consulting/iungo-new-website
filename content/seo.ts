@@ -38,6 +38,7 @@ export const paginasSeo = [
   { caminho: "/hyper-personalization", prioridade: 0.8 },
   { caminho: "/advisor", prioridade: 0.8 },
   { caminho: "/concierge", prioridade: 0.8 },
+  { caminho: "/demos", prioridade: 0.7 },
   { caminho: "/estatisticas", prioridade: 0.6 },
   { caminho: "/privacidade", prioridade: 0.3 },
   { caminho: "/termos-de-uso", prioridade: 0.3 },

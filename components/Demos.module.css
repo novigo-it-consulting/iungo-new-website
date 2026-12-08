@@ -1,0 +1,131 @@
+/* Página de demos: seções com o vídeo em meia página e o texto ao lado, alternando o lado do vídeo. */
+
+.seloPonto {
+  width: 10px;
+  height: 10px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: #c0d9fd;
+  box-shadow: 0 0 10px rgba(192, 217, 253, 0.9);
+}
+
+/* scroll-margin: ao chegar por /demos#produto, a seção não fica escondida atrás do menu fixo */
+.secao { background: #fff; scroll-margin-top: 72px; }
+.secaoAlt { background: var(--iu-bg); border-top: 1px solid var(--iu-line); border-bottom: 1px solid var(--iu-line); }
+
+.inner {
+  box-sizing: border-box;
+  max-width: var(--iu-max);
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 112px) var(--iu-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "midia texto";
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+.videoADireita { grid-template-areas: "texto midia"; }
+
+.midia {
+  grid-area: midia;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.moldura {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 26px;
+  background: var(--iu-bg);
+  border: 1px solid var(--iu-line);
+}
+.secaoAlt .moldura { background: #fff; }
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 19px;
+  background: #f3f5fa;
+  object-fit: cover;
+}
+/* botão contorno, tamanho Large do manual (34px), igual ao do tour das páginas de produto */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--iu-blue);
+  background: #fff;
+  color: var(--iu-blue);
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.botao:hover { background: #eef3ff; }
+.botao:focus-visible { outline: none; box-shadow: 0 0 0 3px #c0d9fd; }
+
+.texto { grid-area: texto; max-width: 520px; }
+.videoADireita .texto { justify-self: end; }
+.categoria {
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--iu-blue);
+}
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #000d3f;
+}
+.descricao {
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--iu-ink-2);
+  text-wrap: pretty;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--iu-blue);
+  text-decoration: none;
+}
+.link:hover { text-decoration: underline; }
+.link:focus-visible { outline: none; box-shadow: 0 0 0 3px #c0d9fd; border-radius: 6px; }
+
+/* tablet e celular: uma coluna, sempre o vídeo em cima e o texto embaixo */
+@media (max-width: 899px) {
+  .inner,
+  .videoADireita {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "midia" "texto";
+  }
+  .texto { max-width: 640px; }
+  .videoADireita .texto { justify-self: start; }
+}
+@media (max-width: 599px) {
+  .moldura { padding: 6px; border-radius: 20px; }
+  .video { border-radius: 15px; }
+}

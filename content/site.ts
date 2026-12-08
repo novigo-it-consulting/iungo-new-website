@@ -375,6 +375,19 @@ export const paginaEngagement = {
   },
 };
 
+/** Página de demonstrações (/demos): abertura e, depois, um tour narrado por produto, na ordem abaixo.
+ *  O vídeo de cada produto é o tour da página dele (tour.mp4); o texto é o resumo da seção "O que faz em cada etapa". */
+export const paginaDemos = {
+  selo: "Demos",
+  frase: "Conheça a Iungo Omni Suite por dentro",
+  definicao: "Tours narrados pelo dashboard do Organizer, do Collect e do Engagement. Dê o play e veja como cada produto funciona.",
+  itens: [
+    { id: "organizer" as const, nome: "Iungo Organizer", texto: paginaOrganizer.recursos.texto, tour: paginaOrganizer.tour, href: "/organizer", link: "Ver a página do Organizer" },
+    { id: "collect" as const, nome: "Iungo Collect", texto: paginaCollect.recursos.texto, tour: paginaCollect.tour, href: "/collect", link: "Ver a página do Collect" },
+    { id: "engagement" as const, nome: "Iungo Engagement", texto: paginaEngagement.recursos.texto, tour: paginaEngagement.tour, href: "/engagement", link: "Ver a página do Engagement" },
+  ],
+};
+
 /** Cores de cada produto na abertura da página (fundo navy da Hero com o brilho da cor do produto). */
 export type TemaProduto = { cor: string; brilho: string; borda: string; fundo: string; sombra: string };
 
@@ -533,12 +546,18 @@ export const iconesPng: Partial<Record<ProdutoId | "collect", string>> = {
 export type ProdutoMenuExtra = { name: string; category: string; cor: string };
 
 /** Painel "Demos" do menu: os seis produtos, como no painel da Iungo Omni Suite.
- * Enquanto a página de demos não existe, cada card leva à página do produto. */
+ * Os produtos com demonstração levam à seção deles na página /demos; os outros aparecem desativados. */
 export const menuDemos = {
   label: "Demos",
   titulo: "Demos",
   texto: "Escolha um produto para ver a demonstração.",
   produtos: ["organizer", "collect", "engagement", "hyper", "advisor", "concierge"] as (ProdutoId | "collect")[],
+  /** Link de cada produto que já tem demonstração. Produto fora desta lista fica desativado no menu. */
+  links: {
+    organizer: "/demos#organizer",
+    collect: "/demos#collect",
+    engagement: "/demos#engagement",
+  } as Partial<Record<ProdutoId | "collect", string>>,
 };
 
 export const menuSuite = {

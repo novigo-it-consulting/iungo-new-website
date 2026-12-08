@@ -176,6 +176,10 @@
 .produto { position: relative; }
 .produto :global(.seta) { position: absolute; top: 14px; right: 14px; color: var(--c); opacity: 0; transform: translateX(-4px); transition: opacity 0.2s, transform 0.2s; }
 .produto:hover :global(.seta) { opacity: 1; transform: none; }
+/* painel Demos: produto ainda sem demonstração, desativado (ícone na cor original, texto apagado, sem clique) */
+.produtoInativo { cursor: default; }
+.produtoInativo .produtoTxt { opacity: 0.5; }
+.produtoInativo:hover { background: none; border-color: var(--iu-line); }
 
 .colSuite { display: flex; flex-direction: column; }
 .suiteRodape {
@@ -399,6 +403,8 @@
   .contatoClientes ul { --cols: 3; }
   .gavetaProdutos { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--iu-line); }
   .gavetaProdutos a { display: flex; align-items: center; gap: 12px; padding: 10px 4px; text-decoration: none; }
+  .gavetaProdutos .gavetaInativo { display: flex; align-items: center; gap: 12px; padding: 10px 4px; }
+  .gavetaProdutos .gavetaInativo > span:last-child { opacity: 0.5; }
   .gavetaProdutos b { display: block; font-size: 16px; color: var(--iu-navy); }
   .gavetaProdutos span span { font-size: 13px; color: var(--iu-ink-2); }
   .gavetaCta {
