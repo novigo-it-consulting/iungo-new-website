@@ -66,7 +66,6 @@ export function Header() {
         setGaveta(true);
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
-        abertoEm.current = Date.now();
         setPainel(PAINEL_DO_LINK[a.getAttribute("href") ?? ""] ?? "contato");
       }
     };
@@ -94,23 +93,9 @@ export function Header() {
     }
   }, [aberto]);
 
-  // O painel abre ao passar o mouse no título e só fecha com clique fora, clique no título ou Esc.
-  const abertoEm = useRef(0);
-  const abrirPainel = (qual: Exclude<Painel, null>) => {
-    setPainel((v) => {
-      if (v !== qual) abertoEm.current = Date.now();
-      return qual;
-    });
-  };
-  const abrir = () => abrirPainel("suite");
-  const abrirSobre = () => abrirPainel("sobre");
-  const abrirContato = () => abrirPainel("contato");
-  const abrirClientes = () => abrirPainel("clientes");
-  // clique no título: fecha se já estava aberto; ignora o clique logo após o hover ter aberto
+  // O painel só abre com clique no título; fecha com outro clique no título, clique fora ou Esc.
   const alternar = (qual: Exclude<Painel, null>) => {
-    if (Date.now() - abertoEm.current < 500) return;
     setPainel((v) => (v === qual ? null : qual));
-    abertoEm.current = 0;
   };
   const fecharTudo = () => {
     setPainel(null);
@@ -128,7 +113,7 @@ export function Header() {
         </a>
 
         <nav className={styles.nav} aria-label="Principal">
-          <div className={styles.navItem} onMouseEnter={abrirSobre}>
+          <div className={styles.navItem}>
             <button
               type="button"
               className={`${styles.navLink} ${abertoSobre ? styles.navLinkAtivo : ""}`}
@@ -140,7 +125,7 @@ export function Header() {
               <Chevron aberto={abertoSobre} />
             </button>
           </div>
-          <div className={styles.navItem} onMouseEnter={abrir}>
+          <div className={styles.navItem}>
             <button
               type="button"
               className={`${styles.navLink} ${aberto ? styles.navLinkAtivo : ""}`}
@@ -152,7 +137,7 @@ export function Header() {
               <Chevron aberto={aberto} />
             </button>
           </div>
-          <div className={styles.navItem} onMouseEnter={abrirClientes}>
+          <div className={styles.navItem}>
             <button
               type="button"
               className={`${styles.navLink} ${abertoClientes ? styles.navLinkAtivo : ""}`}
@@ -164,7 +149,7 @@ export function Header() {
               <Chevron aberto={abertoClientes} />
             </button>
           </div>
-          <div className={styles.navItem} onMouseEnter={() => abrirPainel("demos")}>
+          <div className={styles.navItem}>
             <button
               type="button"
               className={`${styles.navLink} ${abertoDemos ? styles.navLinkAtivo : ""}`}
@@ -181,7 +166,7 @@ export function Header() {
               {item.label}
             </a>
           ))}
-          <div className={styles.navItem} onMouseEnter={abrirContato}>
+          <div className={styles.navItem}>
             <button
               type="button"
               className={`${styles.navLink} ${abertoContato ? styles.navLinkAtivo : ""}`}
