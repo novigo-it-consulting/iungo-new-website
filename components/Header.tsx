@@ -334,13 +334,26 @@ export function Header() {
           <div className={styles.demosGrade}>
             {menuDemos.produtos.map((id) => {
               const p = id === "collect" ? menuSuite.extras.collect : produtos[id];
+              const href = menuDemos.links[id];
+              const conteudo = (
+                <span className={styles.produtoTxt}>
+                  <b>{p.name}</b>
+                  {p.category && <span>{p.category}</span>}
+                </span>
+              );
+              // produto sem demonstração: card desativado, sem link
+              if (!href) {
+                return (
+                  <div key={id} className={`${styles.produto} ${styles.produtoInativo}`} aria-disabled="true">
+                    <ProductIcon produto={id} size={44} />
+                    {conteudo}
+                  </div>
+                );
+              }
               return (
-                <a key={id} href={rotaProduto(id)} className={styles.produto} style={{ "--c": p.cor } as React.CSSProperties} onClick={fecharTudo} tabIndex={abertoDemos ? 0 : -1}>
+                <a key={id} href={href} className={styles.produto} style={{ "--c": p.cor } as React.CSSProperties} onClick={fecharTudo} tabIndex={abertoDemos ? 0 : -1}>
                   <ProductIcon produto={id} size={44} />
-                  <span className={styles.produtoTxt}>
-                    <b>{p.name}</b>
-                    {p.category && <span>{p.category}</span>}
-                  </span>
+                  {conteudo}
                   <Seta />
                 </a>
               );
@@ -425,13 +438,26 @@ export function Header() {
           <div className={styles.gavetaProdutos}>
             {menuDemos.produtos.map((id) => {
               const p = id === "collect" ? menuSuite.extras.collect : produtos[id];
+              const href = menuDemos.links[id];
+              const texto = (
+                <span>
+                  <b>{p.name}</b>
+                  {p.category && <span>{p.category}</span>}
+                </span>
+              );
+              // produto sem demonstração: item desativado, sem link
+              if (!href) {
+                return (
+                  <div key={id} className={styles.gavetaInativo} aria-disabled="true">
+                    <ProductIcon produto={id} size={32} />
+                    {texto}
+                  </div>
+                );
+              }
               return (
-                <a key={id} href={rotaProduto(id)} onClick={fecharTudo}>
+                <a key={id} href={href} onClick={fecharTudo}>
                   <ProductIcon produto={id} size={32} />
-                  <span>
-                    <b>{p.name}</b>
-                    {p.category && <span>{p.category}</span>}
-                  </span>
+                  {texto}
                 </a>
               );
             })}
