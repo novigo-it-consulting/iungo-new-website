@@ -1,8 +1,11 @@
 import nodemailer from "nodemailer";
+import { CONTATO_EMAIL } from "@/lib/formsubmit";
 
 /**
- * Recebe o formulário de contato (POST JSON) e envia um e-mail para a equipe da Iungo.
- * Toda a configuração vem de variáveis de ambiente (veja .env.example):
+ * Recebe o formulário de contato (POST JSON) e envia um e-mail para o comercial da Iungo (CONTATO_EMAIL, fixo no código).
+ * O provedor de envio vem de variáveis de ambiente (veja .env.example).
+ * Sem provedor configurado, responde 503 "nao-configurado" e o formulário envia pelo FormSubmit, direto do navegador.
+ * Configuração:
  * no computador, em .env.local; no site publicado, em Vercel > Settings > Environment Variables.
  *
  * Provedores aceitos (EMAIL_PROVEDOR):
@@ -26,7 +29,6 @@ const ROTULOS: [string, string][] = [
 ];
 
 const env = (k: string) => (process.env[k] || "").trim();
-const lista = (v: string) => v.split(",").map((s) => s.trim()).filter(Boolean);
 const escapar = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -57,11 +59,12 @@ export async function POST(req: Request) {
   d.telefone = `${d.pais.replace(/^.*\((\+\d+)\).*$/, "$1")} ${d.telefone}`.trim();
   d.optin = bruto.optin ? "Sim" : "Não";
 
+  // destinatário fixo: o comercial da Iungo (mesmo endereço do envio pelo FormSubmit)
+  const para = [CONTATO_EMAIL];
   const provedor = env("EMAIL_PROVEDOR").toLowerCase();
-  const para = lista(env("CONTATO_PARA"));
-  const de = env("CONTATO_DE");
-  if (!provedor || !para.length || !de) {
-    console.error("[contato] Envio não configurado: defina EMAIL_PROVEDOR, CONTATO_PARA e CONTATO_DE.");
+  const de = env("CONTATO_DE") || env("SMTP_USUARIO");
+  if (!provedor || !de) {
+    // sem provedor no servidor: o formulário usa o FormSubmit no navegador
     return resposta(503, { ok: false, erro: "nao-configurado" });
   }
 

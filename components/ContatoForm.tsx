@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { contato } from "@/content/site";
+import { enviarContato } from "@/lib/formsubmit";
 import styles from "./ContatoForm.module.css";
 
 type Estado = "livre" | "enviando" | "ok" | "erro";
@@ -9,8 +10,9 @@ type Estado = "livre" | "enviando" | "ok" | "erro";
 /**
  * Formulário de contato em cartão (nome, sobrenome, e-mail, empresa, segmento, cargo,
  * telefone com país, origem, mensagem e aceite de comunicações).
- * Envia para contato.destino (POST JSON), hoje a rota /api/contato, que manda o e-mail.
- * Sem destino definido, só valida e confirma.
+ * Envio para o comercial da Iungo (comercial@iungo-ai.com):
+ * 1. tenta a rota /api/contato, que manda o e-mail pelo provedor configurado no servidor (SMTP ou Resend);
+ * 2. se o servidor não tiver provedor configurado (503 "nao-configurado"), envia pelo FormSubmit, direto do navegador.
  */
 export function ContatoForm({ ativo = true }: { ativo?: boolean }) {
   const c = contato;
@@ -22,11 +24,23 @@ export function ContatoForm({ ativo = true }: { ativo?: boolean }) {
     const form = e.currentTarget;
     const dados = Object.fromEntries(new FormData(form).entries());
     setEstado("enviando");
+    const texto = (k: string) => (typeof dados[k] === "string" ? (dados[k] as string) : "");
     try {
+      let enviado = false;
       if (c.destino) {
         const r = await fetch(c.destino, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
-        if (!r.ok) throw new Error(String(r.status));
+        if (r.ok) enviado = true;
+        else if (r.status !== 503) throw new Error(String(r.status));
       }
+      // servidor sem provedor de e-mail: envia pelo FormSubmit
+      if (!enviado) {
+        enviado = await enviarContato({
+          nome: texto("nome"), sobrenome: texto("sobrenome"), email: texto("email"), empresa: texto("empresa"),
+          segmento: texto("segmento"), cargo: texto("cargo"), pais: texto("pais"), telefone: texto("telefone"),
+          origem: texto("origem"), mensagem: texto("mensagem"), optin: Boolean(dados.optin), honey: texto("site"),
+        });
+      }
+      if (!enviado) throw new Error("envio");
       form.reset();
       setEstado("ok");
     } catch {
