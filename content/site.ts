@@ -481,7 +481,7 @@ export const clientes = {
     { nome: "Camicado", src: "/media/clientes/camicado.png", proporcao: 4.44 },
     { nome: "Off Premium", src: "/media/clientes/off-premium.png", proporcao: 13.04 },
     { nome: "Cris Barros", src: "/media/clientes/cris-barros.png", proporcao: 13.06 },
-    { nome: "Ortobom", src: "/media/clientes/ortobom.png", proporcao: 4.5 }, // PNG 6.69; valor menor porque a letra é mais pesada que a dos outros logos
+    { nome: "Orthocrin", src: "/media/clientes/orthocrin.png", proporcao: 4.2 }, // PNG 2.09; valor maior para o logo (símbolo + assinatura) não ficar pequeno ao lado dos outros
   ] as { nome: string; src: string; proporcao: number }[],
   /** Quantos espaços reservados mostrar enquanto não houver logos (só para aprovar o layout). */
   reservados: 12,
