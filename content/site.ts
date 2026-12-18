@@ -90,7 +90,7 @@ export const site = {
         { produto: "Organizer", nome: "Organizer" },
         { produto: "Collect", nome: "Collect" },
         { produto: "Engagement", nome: "Engagement" },
-        { produto: "Hyper-Personalization", nome: "Hyper-Personalization" },
+        { produto: "Oraklo", nome: "Oraklo" },
         { produto: "Advisor", nome: "Advisor" },
         { produto: "Concierge", nome: "Concierge" },
       ],
@@ -107,7 +107,7 @@ export const site = {
       { produto: "Organizer", icone: "/media/icones/organizer.png", imagem: "/media/agentica/organizer.webp", titulo: "Catálogo pronto para a IA", texto: "Organiza, enriquece e distribui os produtos para sites, marketplaces e assistentes de IA." },
       { produto: "Collect", icone: "/media/icones/collect.png", imagem: "/media/agentica/collect.webp", titulo: "Um perfil para cada cliente", texto: "Junta loja, site, app e WhatsApp em um perfil 360, com consentimento." },
       { produto: "Engagement", icone: "/media/icones/engagement.png", imagem: "/media/agentica/engagement.webp", titulo: "A oferta certa no momento certo", texto: "Réguas automáticas por e-mail, SMS, WhatsApp e mídias sociais, com a receita de cada campanha medida." },
-      { produto: "Hyper-Personalization", icone: "/media/icones/hyper.png", imagem: "/media/agentica/hyper.webp", titulo: "Uma vitrine para cada pessoa", texto: "Vitrine, busca e ofertas montadas a partir do comportamento de cada visitante, inclusive anônimo." },
+      { produto: "Oraklo", icone: "/media/icones/hyper.png", imagem: "/media/agentica/hyper.webp", titulo: "Uma vitrine para cada pessoa", texto: "Vitrine, busca e ofertas montadas a partir do comportamento de cada visitante, inclusive anônimo." },
       { produto: "Advisor", icone: "/media/icones/advisor.png", imagem: "/media/agentica/advisor.webp", titulo: "Atendimento que tira dúvidas e vende", texto: "Recomenda produtos na conversa, explicando o porquê, no site, no WhatsApp e no telefone." },
       { produto: "Concierge", icone: "/media/icones/concierge.png", imagem: "/media/agentica/concierge.webp", titulo: "A venda fecha na conversa", texto: "Carrinho, frete e pagamento por Pix dentro da conversa, com o pós-venda incluído." },
     ],
@@ -171,13 +171,13 @@ export const site = {
         { nome: "Diferenciais", itens: [{ t: "Dados do seu cliente combinados com sinais de mercado de cada produto, por EAN" }, { t: "Na mesma plataforma de Organizer, Engagement, Advisor e Concierge" }, { t: "O que o cliente pergunta e responde no WhatsApp vira dado de comportamento" }] },
       ],
     } satisfies ModalProduto,
-    /** Modal aberto pelo card do Hyper-Personalization. Itens do manual de produto (novembro 2026). */
+    /** Modal aberto pelo card do Oraklo. Itens do manual de produto (novembro 2026). */
     modalHyper: {
       categoria: "Motor comportamental",
-      titulo: "Iungo Hyper-Personalization",
+      titulo: "Iungo Oraklo",
       texto:
         "Monta a vitrine, a busca e as ofertas de cada pessoa a partir do comportamento dela. Veja o que ele faz em cada etapa.",
-      ctaSecundario: { label: "Conhecer o Hyper-Personalization", href: "/hyper-personalization" },
+      ctaSecundario: { label: "Conhecer o Oraklo", href: "/oraklo" },
       ctaPrimario: { label: "Falar com especialista", href: "#contato" },
       categorias: [
         { nome: "Comportamento em tempo real", itens: [{ t: "Leitura de cada clique do visitante em tempo real" }, { t: "Propensão de compra por visitante, inclusive anônimo" }, { t: "Motor comportamental que aprende com cada interação" }] },
@@ -200,7 +200,7 @@ export const site = {
       categorias: [
         { nome: "Conversa e regras", itens: [{ t: "Conversa em português, com o motor Semântico e IA generativa" }, { t: "Segue as regras de negócio e os fluxos dos vendedores do cliente" }, { t: "Responde a partir do catálogo e das regras do cliente, com travas contra respostas inventadas" }] },
         { nome: "Canais", itens: [{ t: "Atende no site, WhatsApp, Instagram, TikTok, telefone e URA" }, { t: "URA inteligente: a IA atende a ligação" }, { t: "Atende 24 horas e responde em segundos" }] },
-        { nome: "Atendimento", itens: [{ t: "Passa para um atendente com a conversa inteira, sempre que o cliente pede" }, { t: "Usa o histórico do cliente e o Hyper-Personalization para recomendar" }, { t: "Copiloto do vendedor no balcão e no televendas" }] },
+        { nome: "Atendimento", itens: [{ t: "Passa para um atendente com a conversa inteira, sempre que o cliente pede" }, { t: "Usa o histórico do cliente e o Oraklo para recomendar" }, { t: "Copiloto do vendedor no balcão e no televendas" }] },
         { nome: "Venda", itens: [{ t: "Consulta o catálogo do Organizer, o estoque e o histórico do cliente" }, { t: "Tira dúvidas e recomenda explicando o porquê" }, { t: "Fecha a venda dentro da conversa" }, { t: "Entrega o cliente decidido ao Concierge" }] },
         { nome: "Medição e privacidade", itens: [{ t: "Medição da taxa de resolução" }, { t: "Consentimento e LGPD tratados no Collect" }] },
         { nome: "Diferenciais", itens: [{ t: "Perguntas guiadas para produtos complexos, como colchão e autopeça" }, { t: "Com o Concierge, o cliente decide na conversa e paga com Pix no WhatsApp" }, { t: "Feito para o comprador brasileiro" }, { t: "Funciona com a VTEX ou o e-commerce próprio, sem exigir um CRM específico" }] },
@@ -391,19 +391,19 @@ export const paginaDemos = {
 /** Cores de cada produto na abertura da página (fundo navy da Hero com o brilho da cor do produto). */
 export type TemaProduto = { cor: string; brilho: string; borda: string; fundo: string; sombra: string };
 
-/** Página do Hyper-Personalization (/hyper-personalization). */
+/** Página do Oraklo (/oraklo). */
 export const paginaHyper = {
-  produto: "Hyper-Personalization",
-  /** Título (h1): para que serve o Hyper-Personalization, com a categoria que as pessoas pesquisam. */
-  frase: "Iungo Hyper-Personalization: motor comportamental que monta a vitrine de cada pessoa",
+  produto: "Oraklo",
+  /** Título (h1): para que serve o Oraklo, com a categoria que as pessoas pesquisam. */
+  frase: "Iungo Oraklo: motor comportamental que monta a vitrine de cada pessoa",
   /** Definição para GEO: primeira frase de texto da página, também usada na descrição e nos dados estruturados. */
   definicao:
-    "O Iungo Hyper-Personalization é um motor comportamental que lê cada clique em tempo real e monta a vitrine, a busca e as ofertas do site e do app para cada pessoa, inclusive para visitantes anônimos. A recomendação funciona até para produto novo, e a receita incremental é medida com grupo de controle.",
+    "O Iungo Oraklo é um motor comportamental que lê cada clique em tempo real e monta a vitrine, a busca e as ofertas do site e do app para cada pessoa, inclusive para visitantes anônimos. A recomendação funciona até para produto novo, e a receita incremental é medida com grupo de controle.",
   tema: { cor: "#3B37C0", brilho: "rgba(90, 86, 220, 0.26)", borda: "rgba(180, 178, 245, 0.45)", fundo: "rgba(59, 55, 192, 0.22)", sombra: "rgba(90, 86, 220, 0.32)" } as TemaProduto,
   /** Seção 2: as categorias vêm de visao.modalHyper.categorias (mesmo conteúdo do modal). */
   recursos: {
     categoria: "Motor comportamental",
-    titulo: "O que o Hyper-Personalization faz em cada etapa",
+    titulo: "O que o Oraklo faz em cada etapa",
     texto: "Monta a vitrine, a busca e as ofertas de cada pessoa a partir do comportamento dela.",
     categorias: site.visao.modalHyper.categorias,
   },
@@ -713,14 +713,14 @@ export const produtos: Record<ProdutoId, Produto> = {
       "Facebook"
     ],
     "diferenciais": [
-      "O Hyper-Personalization monta a oferta de cada mensagem",
+      "O Oraklo monta a oferta de cada mensagem",
       "Quando o cliente responde, o Advisor ou o Concierge assume a conversa",
       "Começa pelas réguas de maior retorno"
     ],
     "cta": "Trazer o cliente de volta",
     "combinaCom": [
       {
-        "name": "Hyper-Personalization",
+        "name": "Oraklo",
         "targetId": "hyper"
       },
       {
@@ -780,7 +780,7 @@ export const produtos: Record<ProdutoId, Produto> = {
     ],
     "diferenciais": [
       "Lê o catálogo do Organizer",
-      "Usa o Hyper-Personalization para sugerir",
+      "Usa o Oraklo para sugerir",
       "Entrega o cliente decidido ao Concierge"
     ],
     "cta": "Responder na hora",
@@ -790,7 +790,7 @@ export const produtos: Record<ProdutoId, Produto> = {
         "targetId": "organizer"
       },
       {
-        "name": "Hyper-Personalization",
+        "name": "Oraklo",
         "targetId": "hyper"
       },
       {
@@ -863,7 +863,7 @@ export const produtos: Record<ProdutoId, Produto> = {
   },
   "hyper": {
     "id": "hyper",
-    "name": "Hyper-Personalization",
+    "name": "Oraklo",
     "category": "Motor comportamental",
     "type": "Apoio",
     "headline": "Cada pessoa vê a sua vitrine, recebe a sua mensagem e a sua oferta.",
@@ -893,7 +893,7 @@ export const produtos: Record<ProdutoId, Produto> = {
     ],
     "destaque": {
       "tag": "Já tem uma ferramenta de engajamento?",
-      "texto": "O Hyper-Personalization é vendido sozinho e entrega a oferta por API para a ferramenta que você já usa."
+      "texto": "O Oraklo é vendido sozinho e entrega a oferta por API para a ferramenta que você já usa."
     },
     "funcionalidades": [
       "Propensão por visitante, inclusive anônimo",
@@ -1420,7 +1420,7 @@ export const paginaLegal = {
       id: "marcas",
       titulo: "Marcas",
       blocos: [
-        { p: "Iungo, Iungo Intelligence, Iungo Omni Suite e os nomes dos produtos Organizer, Collect, Hyper-Personalization, Engagement, Advisor e Concierge são marcas usadas pela Iungo." },
+        { p: "Iungo, Iungo Intelligence, Iungo Omni Suite e os nomes dos produtos Organizer, Collect, Oraklo, Engagement, Advisor e Concierge são marcas usadas pela Iungo." },
         { p: "As marcas de clientes exibidas no site pertencem às empresas donas delas e aparecem com autorização." },
       ],
     },
