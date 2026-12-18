@@ -118,6 +118,8 @@
 }
 /* título, frase, cartões e link "Conhecer" com espaços iguais entre si (margens automáticas) */
 .produtos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: auto 0 0; }
+/* número ímpar de produtos: o último ocupa a linha inteira */
+.produtos > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .tituloAzul { color: var(--iu-blue); }
 .canais { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .canais li { display: flex; align-items: center; gap: 14px; padding: 9px 10px; border-radius: 12px; font-size: 16px; font-weight: 500; color: var(--iu-navy); transition: background 0.2s, color 0.2s; }
@@ -473,8 +475,9 @@
 .clientesInner { display: flex; flex-direction: column; gap: 20px; }
 .clientesTopo { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
 .clientesTopo .colTitulo { margin: 0; }
-/* painel Demos: os seis produtos em 3 colunas */
+/* painel Demos: os cinco produtos em 3 colunas; o último ocupa as duas colunas que sobram */
 .demosGrade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.demosGrade > :nth-child(5):last-child { grid-column: span 2; }
 .clientesTexto { margin: 0; font-size: 14px; line-height: 20px; color: var(--iu-ink-2); }
 /* flex centralizado: quando a última linha não fecha, os logos dela ficam no centro */
 .clientesGrade { --cols: 3; --gap: 16px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }

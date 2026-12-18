@@ -7,12 +7,12 @@ import { paginaConcierge } from "@/content/site";
 import { urlSite } from "@/content/seo";
 
 export const metadata: Metadata = {
-  title: "Iungo Concierge: e-commerce simplificado na conversa",
+  title: "Iungo Concierge: atendimento e venda por IA, da dúvida ao pós-venda",
   description: paginaConcierge.definicao,
   alternates: { canonical: "/concierge" },
   openGraph: {
     url: "/concierge",
-    title: "Iungo Concierge: e-commerce simplificado na conversa",
+    title: "Iungo Concierge: atendimento e venda por IA, da dúvida ao pós-venda",
     description: paginaConcierge.definicao,
     type: "website",
   },
@@ -24,7 +24,7 @@ const dadosEstruturados = {
   "@type": "SoftwareApplication",
   name: "Iungo Concierge",
   applicationCategory: "BusinessApplication",
-  applicationSubCategory: "E-commerce simplificado (carrinho, pagamento por Pix e pós-venda na conversa)",
+  applicationSubCategory: "Atendimento e venda por IA (dúvidas, recomendação, carrinho, pagamento por Pix e pós-venda na conversa)",
   operatingSystem: "Web",
   description: paginaConcierge.definicao,
   brand: { "@type": "Brand", name: "Iungo" },

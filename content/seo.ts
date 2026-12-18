@@ -25,8 +25,7 @@ export const produtosSeo = [
   { nome: "Iungo Collect", categoria: "Plataforma de dados de clientes (CDP)", url: "/collect" },
   { nome: "Iungo Oraklo", categoria: "Motor comportamental", url: "/oraklo" },
   { nome: "Iungo Engagement", categoria: "Plataforma de engajamento de clientes", url: "/engagement" },
-  { nome: "Iungo Advisor", categoria: "Atendimento e venda guiada por IA", url: "/advisor" },
-  { nome: "Iungo Concierge", categoria: "E-commerce simplificado", url: "/concierge" },
+  { nome: "Iungo Concierge", categoria: "Atendimento e venda por IA", url: "/concierge" },
 ];
 
 /** Páginas que entram no sitemap. */
@@ -36,7 +35,6 @@ export const paginasSeo = [
   { caminho: "/collect", prioridade: 0.8 },
   { caminho: "/engagement", prioridade: 0.8 },
   { caminho: "/oraklo", prioridade: 0.8 },
-  { caminho: "/advisor", prioridade: 0.8 },
   { caminho: "/concierge", prioridade: 0.8 },
   { caminho: "/demos", prioridade: 0.7 },
   { caminho: "/estatisticas", prioridade: 0.6 },

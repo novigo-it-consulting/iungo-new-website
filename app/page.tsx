@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { marca, produtosSeo, urlSite } from "@/content/seo";
 import { site } from "@/content/site";
 
-/** Dados estruturados (schema.org) da Home: empresa, site e a Suite com os seis produtos. */
+/** Dados estruturados (schema.org) da Home: empresa, site e a Suite com os cinco produtos. */
 const dadosEstruturados = {
   "@context": "https://schema.org",
   "@graph": [

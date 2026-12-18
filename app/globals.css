@@ -18,12 +18,11 @@
   --color-iu-quantum: #c0d9fd;
   --color-iu-logo-grey: #96989a;
 
-  /* cores dos 6 produtos (manual de marca) */
+  /* cores dos 5 produtos (manual de marca) */
   --color-organizer: #1e9f67;
   --color-collect: #5b6c7c;
-  --color-hyper-personalization: #3b37c0;
+  --color-oraklo: #3b37c0;
   --color-engagement: #a72121;
-  --color-advisor: #0078aa;
   --color-concierge: #c84f04;
 
   --font-sans: var(--font-reddit), "Reddit Sans", system-ui, sans-serif;
@@ -44,9 +43,8 @@
   /* cores dos produtos para uso em var() (o @theme só gera as usadas por classes) */
   --iu-organizer: #1e9f67;
   --iu-collect: #5b6c7c;
-  --iu-hyper-personalization: #3b37c0;
+  --iu-oraklo: #3b37c0;
   --iu-engagement: #a72121;
-  --iu-advisor: #0078aa;
   --iu-concierge: #c84f04;
   /* sombras do manual (escala 100 a 800) */
   --iu-shadow-200: 0 8px 8px -4px #13192714, 0 4px 6px -4px #1319271f;

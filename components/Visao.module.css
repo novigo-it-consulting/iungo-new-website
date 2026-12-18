@@ -9,7 +9,7 @@
   padding: 0 var(--iu-gutter) clamp(72px, 10vh, 120px);
 }
 
-/* ---------- abertura: três motores e seis soluções (uma tela inteira) ---------- */
+/* ---------- abertura: três motores e cinco soluções (uma tela inteira) ---------- */
 .motores {
   box-sizing: border-box;
   min-height: calc(100svh - var(--iu-header-h));
@@ -153,6 +153,16 @@
   border-radius: 24px; /* radius-xl do Design System */
   overflow: hidden;
 }
+/* cinco produtos: 3 cartões na primeira linha e 2 mais largos na segunda (grade de 6 colunas) */
+@media (min-width: 1024px) {
+  .grade { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grade > .card { grid-column: span 2; }
+  .grade > .card:nth-child(n + 4) { grid-column: span 3; }
+}
+/* tablet: duas colunas; o último cartão ocupa a linha inteira quando sobra sozinho */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .grade > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .card {
   display: flex;
   flex-direction: column;
@@ -258,7 +268,7 @@
   .card:hover .icone, .card:hover .ilustracao { transform: none; filter: none; }
 }
 
-/* tablet: pílulas de soluções em duas linhas iguais (3 + 3) */
+/* tablet: pílulas de soluções em duas linhas (3 + 2) */
 @media (min-width: 600px) and (max-width: 1023px) {
   .pilulas { max-width: 480px; }
 }
