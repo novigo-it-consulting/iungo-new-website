@@ -32,7 +32,7 @@ export function Visao() {
   const modais: Record<string, ModalProduto> = {
     Organizer: v.modalOrganizer,
     Collect: v.modalCollect,
-    "Hyper-Personalization": v.modalHyper,
+    Oraklo: v.modalHyper,
     Engagement: v.modalEngagement,
     Advisor: v.modalAdvisor,
     Concierge: v.modalConcierge,

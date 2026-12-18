@@ -18,7 +18,7 @@ A Iungo Omni Suite é uma plataforma de inteligência artificial que contextuali
 
 - [Iungo Organizer](https://www.iungo-ai.com/organizer): catálogo de ofertas com IA. PIM com inteligência artificial que organiza, enriquece e prepara o catálogo de produtos para ser distribuído em sites, marketplaces e assistentes de IA, com publicação em vários canais ao mesmo tempo.
 - [Iungo Collect](https://www.iungo-ai.com/collect): plataforma de dados de clientes (CDP). Junta as compras na loja, a navegação no site e no app e as conversas no WhatsApp em um perfil 360 de cada cliente, atualizado a cada clique e com consentimento, e alimenta os outros produtos da Iungo Omni Suite.
-- Iungo Hyper-Personalization: motor comportamental.
+- Iungo Oraklo: motor comportamental.
 - [Iungo Engagement](https://www.iungo-ai.com/engagement): plataforma de engajamento de clientes. Leva a oferta certa a cada cliente, no momento certo, por e-mail, SMS, WhatsApp e mídias sociais, com réguas automáticas e a receita de cada campanha medida.
 - Iungo Advisor: atendimento e venda guiada por IA.
 - Iungo Concierge: e-commerce simplificado.

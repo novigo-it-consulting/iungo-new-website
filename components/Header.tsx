@@ -485,7 +485,7 @@ export function Header() {
 }
 
 /** Produtos que já têm página própria; os demais continuam levando à seção da home. */
-const paginasProduto: Record<string, string> = { organizer: "/organizer", collect: "/collect", engagement: "/engagement", hyper: "/hyper-personalization", advisor: "/advisor", concierge: "/concierge" };
+const paginasProduto: Record<string, string> = { organizer: "/organizer", collect: "/collect", engagement: "/engagement", hyper: "/oraklo", advisor: "/advisor", concierge: "/concierge" };
 const rotaProduto = (id: string) => paginasProduto[id] ?? "/#produtos";
 
 type Painel = null | "suite" | "sobre" | "contato" | "clientes" | "demos";

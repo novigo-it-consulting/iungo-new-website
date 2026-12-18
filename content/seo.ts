@@ -23,7 +23,7 @@ export const marca = {
 export const produtosSeo = [
   { nome: "Iungo Organizer", categoria: "Catálogo de ofertas com IA", url: "/organizer" },
   { nome: "Iungo Collect", categoria: "Plataforma de dados de clientes (CDP)", url: "/collect" },
-  { nome: "Iungo Hyper-Personalization", categoria: "Motor comportamental", url: "/hyper-personalization" },
+  { nome: "Iungo Oraklo", categoria: "Motor comportamental", url: "/oraklo" },
   { nome: "Iungo Engagement", categoria: "Plataforma de engajamento de clientes", url: "/engagement" },
   { nome: "Iungo Advisor", categoria: "Atendimento e venda guiada por IA", url: "/advisor" },
   { nome: "Iungo Concierge", categoria: "E-commerce simplificado", url: "/concierge" },
@@ -35,7 +35,7 @@ export const paginasSeo = [
   { caminho: "/organizer", prioridade: 0.8 },
   { caminho: "/collect", prioridade: 0.8 },
   { caminho: "/engagement", prioridade: 0.8 },
-  { caminho: "/hyper-personalization", prioridade: 0.8 },
+  { caminho: "/oraklo", prioridade: 0.8 },
   { caminho: "/advisor", prioridade: 0.8 },
   { caminho: "/concierge", prioridade: 0.8 },
   { caminho: "/demos", prioridade: 0.7 },

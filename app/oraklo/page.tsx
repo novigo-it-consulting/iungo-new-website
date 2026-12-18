@@ -7,12 +7,12 @@ import { paginaHyper } from "@/content/site";
 import { urlSite } from "@/content/seo";
 
 export const metadata: Metadata = {
-  title: "Iungo Hyper-Personalization: motor comportamental de personalização",
+  title: "Iungo Oraklo: motor comportamental de personalização",
   description: paginaHyper.definicao,
-  alternates: { canonical: "/hyper-personalization" },
+  alternates: { canonical: "/oraklo" },
   openGraph: {
-    url: "/hyper-personalization",
-    title: "Iungo Hyper-Personalization: motor comportamental de personalização",
+    url: "/oraklo",
+    title: "Iungo Oraklo: motor comportamental de personalização",
     description: paginaHyper.definicao,
     type: "website",
   },
@@ -22,21 +22,21 @@ export const metadata: Metadata = {
 const dadosEstruturados = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Iungo Hyper-Personalization",
+  name: "Iungo Oraklo",
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Motor comportamental de personalização (vitrine, busca e ofertas por pessoa)",
   operatingSystem: "Web",
   description: paginaHyper.definicao,
   brand: { "@type": "Brand", name: "Iungo" },
-  url: `${urlSite}/hyper-personalization`,
+  url: `${urlSite}/oraklo`,
   isPartOf: { "@type": "SoftwareApplication", name: "Iungo Omni Suite", "@id": `${urlSite}/#omni-suite` },
   publisher: { "@type": "Organization", name: "Iungo", "@id": `${urlSite}/#organizacao` },
   // as qualidades por etapa, as mesmas da seção 2 da página
   featureList: paginaHyper.recursos.categorias.flatMap((c) => c.itens.map((i) => `${c.nome}: ${i.t}`)),
 };
 
-/** Página do Hyper-Personalization: 1 textos, 2 o que faz em cada etapa (as mesmas categorias do modal da home). */
-export default function HyperPage() {
+/** Página do Oraklo: 1 textos, 2 o que faz em cada etapa (as mesmas categorias do modal da home). */
+export default function OrakloPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados) }} />

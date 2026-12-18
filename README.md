@@ -23,5 +23,5 @@ Abra http://localhost:3000
 
 - Logo oficial para fundo claro (hoje a marca é desenhada em código em `components/Wordmark.tsx`).
 - Ícone e cor do Tracker na biblioteca (hoje é um quadrado com "T").
-- Ícone próprio do Hyper-Personalization (hoje usa o do Behavior).
+- Ícone próprio do Oraklo (hoje usa o do Behavior).
 - Biblioteca só traz Reddit Sans 600; o site carrega 400 a 700 pelo Google Fonts.

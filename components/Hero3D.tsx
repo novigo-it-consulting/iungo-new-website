@@ -6,7 +6,7 @@ import styles from "./Hero3D.module.css";
 
 /**
  * Animação 3D da Hero feita com o Codex (lib/iungo-hero): seis cenas em sequência
- * (Organizer, Collect, Hyper-Personalization, Engagement, Advisor, Concierge), giro de 45° no hover.
+ * (Organizer, Collect, Oraklo, Engagement, Advisor, Concierge), giro de 45° no hover.
  * O próprio módulo mostra a imagem estática enquanto carrega e se o WebGL falhar.
  */
 export function Hero3D({ alt }: { alt: string }) {
