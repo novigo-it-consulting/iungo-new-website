@@ -6,7 +6,7 @@ import styles from "./Visao.module.css";
 import { ProdutoModal } from "./ProdutoModal";
 
 /**
- * Segunda seção. Abre com uma tela inteira: três motores (cartões) e as seis soluções (pílulas que destacam o card do produto).
+ * Segunda seção. Abre com uma tela inteira: três motores (cartões) e as cinco soluções (pílulas que destacam o card do produto).
  * Depois, no estilo "quadro técnico": título com brilho à esquerda e texto à direita;
  * abaixo, uma grade de cartões separados por linhas, cada um com rótulo, número,
  * a ilustração 3D e a frase que ela representa.
@@ -34,7 +34,6 @@ export function Visao() {
     Collect: v.modalCollect,
     Oraklo: v.modalHyper,
     Engagement: v.modalEngagement,
-    Advisor: v.modalAdvisor,
     Concierge: v.modalConcierge,
   };
   const [modalAberto, setModalAberto] = useState<string | null>(null);

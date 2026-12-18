@@ -4,7 +4,7 @@ import { Consentimento } from "./Consentimento";
 import styles from "./Footer.module.css";
 
 /** Produtos que já têm página própria; os demais levam à seção da home (mesma regra do menu). */
-const paginasProduto: Record<string, string> = { organizer: "/organizer", collect: "/collect", engagement: "/engagement", hyper: "/oraklo", advisor: "/advisor", concierge: "/concierge" };
+const paginasProduto: Record<string, string> = { organizer: "/organizer", collect: "/collect", engagement: "/engagement", hyper: "/oraklo", concierge: "/concierge" };
 const rotaProduto = (id: string) => paginasProduto[id] ?? "/#produtos";
 
 /** Rodapé em duas faixas: branca com o logo (o logo colorido só vai sobre fundo claro) e azul-marinho com o resto. */

@@ -25,7 +25,7 @@ export default function Image() {
           Plataforma de IA para vendas omnichannel
         </div>
         <div style={{ fontSize: 30, marginTop: 28, color: "rgba(255,255,255,0.8)", maxWidth: 980 }}>
-          Três motores proprietários e seis soluções em uma única plataforma.
+          Três motores proprietários e cinco soluções em uma única plataforma.
         </div>
       </div>
     ),

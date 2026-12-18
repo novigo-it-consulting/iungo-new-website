@@ -5,7 +5,11 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@iungo-ui/components"],
   // o Hyper-Personalization passou a se chamar Oraklo: o endereço antigo leva para o novo
   async redirects() {
-    return [{ source: "/hyper-personalization", destination: "/oraklo", permanent: true }];
+    return [
+      { source: "/hyper-personalization", destination: "/oraklo", permanent: true },
+      // o Advisor passou a fazer parte do Concierge
+      { source: "/advisor", destination: "/concierge", permanent: true },
+    ];
   },
 };
 

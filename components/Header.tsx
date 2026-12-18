@@ -320,7 +320,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Painel Demos (desktop): os seis produtos, como no painel da Iungo Omni Suite */}
+      {/* Painel Demos (desktop): os cinco produtos, como no painel da Iungo Omni Suite */}
       <div
         id="mega-demos"
         className={`${styles.mega} ${abertoDemos ? styles.megaAberto : ""}`}
@@ -485,7 +485,7 @@ export function Header() {
 }
 
 /** Produtos que já têm página própria; os demais continuam levando à seção da home. */
-const paginasProduto: Record<string, string> = { organizer: "/organizer", collect: "/collect", engagement: "/engagement", hyper: "/oraklo", advisor: "/advisor", concierge: "/concierge" };
+const paginasProduto: Record<string, string> = { organizer: "/organizer", collect: "/collect", engagement: "/engagement", hyper: "/oraklo", concierge: "/concierge" };
 const rotaProduto = (id: string) => paginasProduto[id] ?? "/#produtos";
 
 type Painel = null | "suite" | "sobre" | "contato" | "clientes" | "demos";

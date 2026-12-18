@@ -5,7 +5,7 @@
  * números de case só os aprovados.
  */
 
-export type ProdutoId = "organizer" | "engagement" | "advisor" | "concierge" | "hyper" | "resolve" | "tracker";
+export type ProdutoId = "organizer" | "engagement" | "concierge" | "hyper" | "resolve" | "tracker";
 
 /** Nome do desenho na biblioteca @iungo-ui/components (versão cinza e colorida). */
 export type IconeProduto = "organizer" | "engage" | "advisor" | "concierge" | "behavior" | "resolve";
@@ -75,10 +75,10 @@ export const site = {
   },
   /** Seção 2 (fundo branco). Os trechos em "destaques" ganham cor. */
   visao: {
-    /** Abertura da seção 2: uma tela inteira com os três motores e as seis soluções. */
+    /** Abertura da seção 2: uma tela inteira com os três motores e as cinco soluções. */
     motores: {
       tag: "Iungo Omni Suite",
-      titulo: "Três motores proprietários e seis soluções em uma única plataforma.",
+      titulo: "Três motores proprietários e cinco soluções em uma única plataforma.",
       itens: [
         { nome: "Semântico", texto: "Entende cada produto: extrai atributos, classifica pela taxonomia e relaciona os itens pelo significado." },
         { nome: "Comportamental", texto: "Entende cada pessoa: propensão e intenção a partir do comportamento real." },
@@ -91,7 +91,6 @@ export const site = {
         { produto: "Collect", nome: "Collect" },
         { produto: "Engagement", nome: "Engagement" },
         { produto: "Oraklo", nome: "Oraklo" },
-        { produto: "Advisor", nome: "Advisor" },
         { produto: "Concierge", nome: "Concierge" },
       ],
       /** Solução que já começa selecionada. Vazio = nenhuma selecionada ao carregar a página. */
@@ -108,8 +107,7 @@ export const site = {
       { produto: "Collect", icone: "/media/icones/collect.png", imagem: "/media/agentica/collect.webp", titulo: "Um perfil para cada cliente", texto: "Junta loja, site, app e WhatsApp em um perfil 360, com consentimento." },
       { produto: "Engagement", icone: "/media/icones/engagement.png", imagem: "/media/agentica/engagement.webp", titulo: "A oferta certa no momento certo", texto: "Réguas automáticas por e-mail, SMS, WhatsApp e mídias sociais, com a receita de cada campanha medida." },
       { produto: "Oraklo", icone: "/media/icones/hyper.png", imagem: "/media/agentica/hyper.webp", titulo: "Uma vitrine para cada pessoa", texto: "Vitrine, busca e ofertas montadas a partir do comportamento de cada visitante, inclusive anônimo." },
-      { produto: "Advisor", icone: "/media/icones/advisor.png", imagem: "/media/agentica/advisor.webp", titulo: "Atendimento que tira dúvidas e vende", texto: "Recomenda produtos na conversa, explicando o porquê, no site, no WhatsApp e no telefone." },
-      { produto: "Concierge", icone: "/media/icones/concierge.png", imagem: "/media/agentica/concierge.webp", titulo: "A venda fecha na conversa", texto: "Carrinho, frete e pagamento por Pix dentro da conversa, com o pós-venda incluído." },
+      { produto: "Concierge", icone: "/media/icones/concierge.png", imagem: "/media/agentica/concierge.webp", titulo: "Da dúvida ao pós-venda na conversa", texto: "Tira dúvidas, compara opções e indica o produto que atende ao cliente, fecha o pedido com Pix e cuida do pós-venda, no site, no WhatsApp e no telefone." },
     ],
     /** Modal aberto pelo card do Organizer. */
     modalOrganizer: {
@@ -128,7 +126,7 @@ export const site = {
         { nome: "Experiência do produto", itens: [{ t: "Sortimento guiado pelo comportamento do comprador" }] },
         { nome: "IA e compra por IA", itens: [{ t: "Automação da operação do catálogo" }, { t: "Feed para o ChatGPT (protocolo ACP)" }, { t: "Feed para Gemini e AI Mode do Google (protocolo UCP)" }, { t: "Otimização para buscas de IA (GEO)" }, { t: "JSON-LD e llms.txt" }] },
         { nome: "Integração", itens: [{ t: "Conectores com ERPs e plataformas de e-commerce" }, { t: "Loja de apps e extensões" }] },
-        { nome: "Diferenciais", itens: [{ t: "Buy box unificada entre catálogo próprio e sellers" }, { t: "Catálogo que alimenta Engagement, Advisor e Concierge" }, { t: "Conectores nativos com Mercado Livre e VTEX, preço fixo em reais" }] },
+        { nome: "Diferenciais", itens: [{ t: "Buy box unificada entre catálogo próprio e sellers" }, { t: "Catálogo que alimenta Engagement e Concierge" }, { t: "Conectores nativos com Mercado Livre e VTEX, preço fixo em reais" }] },
       ] as { nome: string; itens: { t: string }[] }[],
     },
     /** Modal aberto pelo card do Engagement. Itens do manual de produto (novembro 2026). */
@@ -148,7 +146,7 @@ export const site = {
         { nome: "Conteúdo", itens: [{ t: "Ofertas montadas para cada pessoa na hora do envio" }, { t: "Texto da mensagem sugerido por IA generativa" }] },
         { nome: "Experimentação e medição", itens: [{ t: "Receita e conversão de cada campanha, medidas com UTM e Google Analytics" }, { t: "Testes A/B, inclusive de caminhos da jornada" }, { t: "Grupo de controle para medir a receita incremental" }] },
         { nome: "Dados e integração", itens: [{ t: "Integração com Google Analytics e plataformas de e-commerce" }, { t: "Coleta por tag no Google Tag Manager, SDK de app e conectores do Collect" }] },
-        { nome: "Diferenciais", itens: [{ t: "Cupom só para quem precisa: quem já ia comprar recebe a oferta sem desconto" }, { t: "Resposta do cliente vira conversa no Advisor e o pedido fecha no Concierge" }, { t: "Produto certo na mensagem, com os dados do catálogo do Organizer" }] },
+        { nome: "Diferenciais", itens: [{ t: "Cupom só para quem precisa: quem já ia comprar recebe a oferta sem desconto" }, { t: "Resposta do cliente vira conversa no Concierge, que fecha o pedido" }, { t: "Produto certo na mensagem, com os dados do catálogo do Organizer" }] },
       ],
     } satisfies ModalProduto,
     /** Modal aberto pelo card do Collect. Itens do manual de produto (edição para validação, novembro 2026). */
@@ -167,8 +165,8 @@ export const site = {
         { nome: "Tempo real", itens: [{ t: "Propensão recalculada a cada clique" }] },
         { nome: "Ativação", itens: [{ t: "Perfis e públicos entregues aos produtos da Iungo" }] },
         { nome: "Governança", itens: [{ t: "Consentimento e LGPD nativos" }] },
-        { nome: "IA", itens: [{ t: "Contexto do cliente para o Advisor e o Concierge" }] },
-        { nome: "Diferenciais", itens: [{ t: "Dados do seu cliente combinados com sinais de mercado de cada produto, por EAN" }, { t: "Na mesma plataforma de Organizer, Engagement, Advisor e Concierge" }, { t: "O que o cliente pergunta e responde no WhatsApp vira dado de comportamento" }] },
+        { nome: "IA", itens: [{ t: "Contexto do cliente para o Concierge" }] },
+        { nome: "Diferenciais", itens: [{ t: "Dados do seu cliente combinados com sinais de mercado de cada produto, por EAN" }, { t: "Na mesma plataforma de Organizer, Engagement e Concierge" }, { t: "O que o cliente pergunta e responde no WhatsApp vira dado de comportamento" }] },
       ],
     } satisfies ModalProduto,
     /** Modal aberto pelo card do Oraklo. Itens do manual de produto (novembro 2026). */
@@ -186,41 +184,26 @@ export const site = {
         { nome: "Integração e dados", itens: [{ t: "Perfil unificado do cliente, vindo do Collect" }, { t: "Lê o data lake do cliente e entrega por API" }, { t: "Contratação avulsa, por API, para quem já tem outra plataforma de disparo" }, { t: "Comportamento do produto no mercado, por EAN, via Collect" }] },
         { nome: "Privacidade", itens: [{ t: "Consentimento e LGPD nativos, pelo Collect" }] },
         { nome: "Decisão e medição", itens: [{ t: "Explicação de por que cada oferta e cada score foram escolhidos" }, { t: "Grupo de controle para medir a receita incremental" }, { t: "Testes A/B" }, { t: "Relatórios, com receita atribuída no Google Analytics" }] },
-        { nome: "Diferenciais", itens: [{ t: "Vetores de comportamento que ligam produtos comprados juntos" }, { t: "Usa o catálogo do Organizer e entrega o contexto ao Advisor e ao Concierge" }, { t: "Preço fixo em reais" }] },
-      ],
-    } satisfies ModalProduto,
-    /** Modal aberto pelo card do Advisor. Itens do manual de produto (novembro 2026). */
-    modalAdvisor: {
-      categoria: "Atendimento e venda guiada por IA",
-      titulo: "Iungo Advisor",
-      texto:
-        "Tira dúvidas e recomenda produtos na conversa, explicando o porquê, no site, no WhatsApp e no telefone. Veja o que ele faz em cada etapa.",
-      ctaSecundario: { label: "Conhecer o Advisor", href: "/advisor" },
-      ctaPrimario: { label: "Falar com especialista", href: "#contato" },
-      categorias: [
-        { nome: "Conversa e regras", itens: [{ t: "Conversa em português, com o motor Semântico e IA generativa" }, { t: "Segue as regras de negócio e os fluxos dos vendedores do cliente" }, { t: "Responde a partir do catálogo e das regras do cliente, com travas contra respostas inventadas" }] },
-        { nome: "Canais", itens: [{ t: "Atende no site, WhatsApp, Instagram, TikTok, telefone e URA" }, { t: "URA inteligente: a IA atende a ligação" }, { t: "Atende 24 horas e responde em segundos" }] },
-        { nome: "Atendimento", itens: [{ t: "Passa para um atendente com a conversa inteira, sempre que o cliente pede" }, { t: "Usa o histórico do cliente e o Oraklo para recomendar" }, { t: "Copiloto do vendedor no balcão e no televendas" }] },
-        { nome: "Venda", itens: [{ t: "Consulta o catálogo do Organizer, o estoque e o histórico do cliente" }, { t: "Tira dúvidas e recomenda explicando o porquê" }, { t: "Fecha a venda dentro da conversa" }, { t: "Entrega o cliente decidido ao Concierge" }] },
-        { nome: "Medição e privacidade", itens: [{ t: "Medição da taxa de resolução" }, { t: "Consentimento e LGPD tratados no Collect" }] },
-        { nome: "Diferenciais", itens: [{ t: "Perguntas guiadas para produtos complexos, como colchão e autopeça" }, { t: "Com o Concierge, o cliente decide na conversa e paga com Pix no WhatsApp" }, { t: "Feito para o comprador brasileiro" }, { t: "Funciona com a VTEX ou o e-commerce próprio, sem exigir um CRM específico" }] },
+        { nome: "Diferenciais", itens: [{ t: "Vetores de comportamento que ligam produtos comprados juntos" }, { t: "Usa o catálogo do Organizer e entrega o contexto ao Concierge" }, { t: "Preço fixo em reais" }] },
       ],
     } satisfies ModalProduto,
     /** Modal aberto pelo card do Concierge. Itens do manual de produto (novembro 2026). */
     modalConcierge: {
-      categoria: "E-commerce simplificado",
+      categoria: "Atendimento e venda por IA",
       titulo: "Iungo Concierge",
       texto:
-        "Fecha a venda na conversa, do carrinho ao pagamento por Pix, e cuida do pós-venda. Veja o que ele faz em cada etapa.",
+        "Tira dúvidas, compara opções, indica o produto que atende ao cliente e fecha a venda na conversa, do carrinho ao pagamento por Pix. Depois, cuida do pós-venda. Veja o que ele faz em cada etapa.",
       ctaSecundario: { label: "Conhecer o Concierge", href: "/concierge" },
       ctaPrimario: { label: "Falar com especialista", href: "#contato" },
       categorias: [
-        { nome: "Carrinho e checkout", itens: [{ t: "Carrinho, checkout e conta na conversa e por API" }, { t: "Monta e valida o carrinho, aplica cupom, calcula frete e prazo e fecha o pedido" }] },
-        { nome: "Integração e dados", itens: [{ t: "Catálogo, carrinho, pagamento, frete e status do pedido por API" }, { t: "Integração com OMS, ERP, billing e core banking do cliente" }, { t: "Catálogo do Organizer, com preço, estoque e política da loja lidos dos sistemas do cliente" }] },
-        { nome: "Loja e pedidos", itens: [{ t: "Atendimento no balcão da loja física e conexão com o PDV" }, { t: "Registra o pedido e executa ações no OMS do cliente" }] },
-        { nome: "IA e conversa", itens: [{ t: "Fecha o pedido no WhatsApp, SMS e e-mail, com link de pagamento" }, { t: "Pagamento por Pix dentro da conversa" }, { t: "Recebe do Advisor o cliente já decidido" }, { t: "Checkout nas interfaces de IA do Google e da OpenAI (protocolos UCP e ACP)" }] },
+        { nome: "Conversa e regras", itens: [{ t: "Conversa em português, com o motor Semântico e IA generativa" }, { t: "Segue as regras de negócio e os fluxos dos vendedores do cliente" }, { t: "Responde a partir do catálogo e das regras do cliente, com travas contra respostas inventadas" }] },
+        { nome: "Canais", itens: [{ t: "Atende no site, WhatsApp, Instagram, TikTok, telefone e URA" }, { t: "URA inteligente: a IA atende a ligação" }, { t: "Atende 24 horas e responde em segundos" }] },
+        { nome: "Atendimento", itens: [{ t: "Passa para um atendente com a conversa inteira, sempre que o cliente pede" }, { t: "Usa o histórico do cliente e o Oraklo para recomendar" }, { t: "Copiloto do vendedor no balcão e no televendas" }, { t: "Atendimento no balcão da loja física e conexão com o PDV" }] },
+        { nome: "Venda e checkout", itens: [{ t: "Consulta o catálogo do Organizer, o estoque e o histórico do cliente" }, { t: "Tira dúvidas, compara opções e indica o produto que atende ao cliente" }, { t: "Monta e valida o carrinho, aplica cupom, calcula frete e prazo e fecha o pedido" }, { t: "Pagamento por Pix dentro da conversa, ou por link no WhatsApp, SMS e e-mail" }, { t: "Checkout nas interfaces de IA do Google e da OpenAI (protocolos UCP e ACP)" }] },
+        { nome: "Integração e pedidos", itens: [{ t: "Catálogo, carrinho, pagamento, frete e status do pedido por API" }, { t: "Integração com OMS, ERP, billing e core banking do cliente" }, { t: "Preço, estoque e política da loja lidos dos sistemas do cliente" }, { t: "Registra o pedido e executa ações no OMS do cliente" }] },
         { nome: "Pós-venda", itens: [{ t: "Rastreio, troca, devolução, estorno, segunda via e reagendamento" }] },
-        { nome: "Diferenciais", itens: [{ t: "Pós-venda de serviços para banco, seguro e saúde: segunda via, desbloqueio, agendamento e sinistro" }, { t: "Faz o papel do e-commerce para quem não tem, do carrinho ao pedido" }, { t: "Roda sobre VTEX, Shopify ou e-commerce próprio, com o catálogo do Organizer" }] },
+        { nome: "Medição e privacidade", itens: [{ t: "Medição da taxa de resolução" }, { t: "Consentimento e LGPD tratados no Collect" }] },
+        { nome: "Diferenciais", itens: [{ t: "Perguntas guiadas para produtos complexos, como colchão e autopeça" }, { t: "Pós-venda de serviços para banco, seguro e saúde: segunda via, desbloqueio, agendamento e sinistro" }, { t: "Faz o papel do e-commerce para quem não tem, do carrinho ao pedido" }, { t: "Roda sobre VTEX, Shopify ou e-commerce próprio, com o catálogo do Organizer" }, { t: "Feito para o comprador brasileiro" }] },
       ],
     } satisfies ModalProduto,
   },
@@ -241,8 +224,7 @@ export const site = {
     frase: [
       { antes: "A Iungo", produto: "organizer", depois: "organiza a oferta," },
       { antes: "", produto: "hyper", depois: "entende cada pessoa," },
-      { antes: "", produto: "concierge", depois: "fecha a venda na conversa," },
-      { antes: "", produto: "advisor", depois: "responde cada dúvida" },
+      { antes: "", produto: "concierge", depois: "responde cada dúvida e fecha a venda na conversa" },
       { antes: "e", produto: "engagement", depois: "traz o cliente de volta." },
     ] as { antes: string; produto: ProdutoId; depois: string }[],
     fecho: "Cinco produtos, uma só relação com o seu cliente.",
@@ -255,7 +237,7 @@ export const site = {
       { id: "descoberta", nome: "Descoberta", frase: "Seu produto aparece onde o cliente procura: no site, no marketplace e na resposta da IA.", produto: "organizer" },
       { id: "escolha", nome: "Escolha", frase: "Cada pessoa vê a sua vitrine, montada pelo que ela já mostrou que quer.", produto: "hyper" },
       { id: "compra", nome: "Compra", frase: "A venda fecha no canal que o cliente escolheu, sem trocar de tela.", produto: "concierge" },
-      { id: "relacionamento", nome: "Relacionamento", frase: "Dúvida, pedido, troca e entrega resolvidos na mesma conversa.", produto: "advisor" },
+      { id: "relacionamento", nome: "Relacionamento", frase: "Dúvida, pedido, troca e entrega resolvidos na mesma conversa.", produto: "concierge" },
       { id: "volta", nome: "Volta", frase: "O cliente volta porque recebe a oferta certa, no momento certo.", produto: "engagement" },
     ] as { id: string; nome: string; frase: string; produto: ProdutoId }[],
   },
@@ -336,8 +318,8 @@ export const paginaCollect = {
       { nome: "Tempo real", itens: [{ t: "Propensão recalculada a cada clique" }] },
       { nome: "Ativação", itens: [{ t: "Alimenta os produtos da Iungo Omni Suite com os dados de cada cliente" }] },
       { nome: "Governança", itens: [{ t: "Consentimento guardado no perfil do cliente" }, { t: "LGPD nativa" }] },
-      { nome: "IA", itens: [{ t: "Contexto do cliente para as respostas do Advisor e do Concierge" }] },
-      { nome: "Diferenciais", itens: [{ t: "Comportamento do produto no mercado, pelo código de barras" }, { t: "Perguntas e respostas do WhatsApp como sinal de comportamento" }, { t: "CDP nativo da suíte: Organizer, Engagement, Advisor e Concierge na mesma plataforma" }] },
+      { nome: "IA", itens: [{ t: "Contexto do cliente para as respostas do Concierge" }] },
+      { nome: "Diferenciais", itens: [{ t: "Comportamento do produto no mercado, pelo código de barras" }, { t: "Perguntas e respostas do WhatsApp como sinal de comportamento" }, { t: "CDP nativo da suíte: Organizer, Engagement e Concierge na mesma plataforma" }] },
     ] as { nome: string; itens: { t: string }[] }[],
   },
   /** Seção 4: tour pelo dashboard narrado. Toca sem som em loop; o botão toca do início com narração. */
@@ -409,38 +391,20 @@ export const paginaHyper = {
   },
 };
 
-/** Página do Advisor (/advisor). */
-export const paginaAdvisor = {
-  produto: "Advisor",
-  /** Título (h1): para que serve o Advisor, com a categoria que as pessoas pesquisam. */
-  frase: "Iungo Advisor: atendimento e venda guiada por IA no site, no WhatsApp e no telefone",
-  /** Definição para GEO: primeira frase de texto da página, também usada na descrição e nos dados estruturados. */
-  definicao:
-    "O Iungo Advisor é um atendimento com IA que tira dúvidas e recomenda produtos na conversa, explicando o porquê, no site, no WhatsApp, nas redes sociais e no telefone. Ele responde a partir do catálogo e das regras de cada empresa, atende 24 horas e passa para um atendente com a conversa inteira sempre que o cliente pede.",
-  tema: { cor: "#0078AA", brilho: "rgba(0, 150, 210, 0.26)", borda: "rgba(150, 210, 240, 0.45)", fundo: "rgba(0, 120, 170, 0.22)", sombra: "rgba(0, 150, 210, 0.32)" } as TemaProduto,
-  /** Seção 2: as categorias vêm de visao.modalAdvisor.categorias (mesmo conteúdo do modal). */
-  recursos: {
-    categoria: "Atendimento e venda guiada por IA",
-    titulo: "O que o Advisor faz em cada etapa",
-    texto: "Tira dúvidas e recomenda produtos na conversa, explicando o porquê, no site, no WhatsApp e no telefone.",
-    categorias: site.visao.modalAdvisor.categorias,
-  },
-};
-
 /** Página do Concierge (/concierge). */
 export const paginaConcierge = {
   produto: "Concierge",
   /** Título (h1): para que serve o Concierge, com a categoria que as pessoas pesquisam. */
-  frase: "Iungo Concierge: e-commerce na conversa, do carrinho ao pagamento por Pix",
+  frase: "Iungo Concierge: atendimento e venda por IA, da dúvida ao pós-venda, no site, no WhatsApp e no telefone",
   /** Definição para GEO: primeira frase de texto da página, também usada na descrição e nos dados estruturados. */
   definicao:
-    "O Iungo Concierge é um e-commerce simplificado que fecha a venda dentro da conversa: monta o carrinho, calcula frete e prazo, recebe por Pix e registra o pedido nos sistemas da empresa. Depois, cuida do pós-venda, com rastreio, troca, devolução e segunda via.",
+    "O Iungo Concierge é um atendimento com IA que tira dúvidas, compara opções, indica o produto que atende ao cliente e fecha a venda dentro da conversa: monta o carrinho, calcula frete e prazo, recebe por Pix e registra o pedido nos sistemas da empresa. Atende 24 horas no site, no WhatsApp, nas redes sociais e no telefone, passa para um atendente com a conversa inteira sempre que o cliente pede e cuida do pós-venda, com rastreio, troca, devolução e segunda via.",
   tema: { cor: "#C84F04", brilho: "rgba(225, 110, 40, 0.26)", borda: "rgba(245, 190, 150, 0.45)", fundo: "rgba(200, 79, 4, 0.22)", sombra: "rgba(225, 110, 40, 0.32)" } as TemaProduto,
   /** Seção 2: as categorias vêm de visao.modalConcierge.categorias (mesmo conteúdo do modal). */
   recursos: {
-    categoria: "E-commerce simplificado",
+    categoria: "Atendimento e venda por IA",
     titulo: "O que o Concierge faz em cada etapa",
-    texto: "Fecha a venda na conversa, do carrinho ao pagamento por Pix, e cuida do pós-venda.",
+    texto: "Tira dúvidas, compara opções, indica o produto que atende ao cliente e fecha a venda na conversa, do carrinho ao pagamento por Pix. Depois, cuida do pós-venda.",
     categorias: site.visao.modalConcierge.categorias,
   },
 };
@@ -538,20 +502,19 @@ export const iconesPng: Partial<Record<ProdutoId | "collect", string>> = {
   collect: "/media/icones/collect.png",
   engagement: "/media/icones/engagement.png",
   hyper: "/media/icones/hyper.png",
-  advisor: "/media/icones/advisor.png",
   concierge: "/media/icones/concierge.png",
 };
 
 /** Produto do menu que ainda não tem ficha completa em "produtos". */
 export type ProdutoMenuExtra = { name: string; category: string; cor: string };
 
-/** Painel "Demos" do menu: os seis produtos, como no painel da Iungo Omni Suite.
+/** Painel "Demos" do menu: os cinco produtos, como no painel da Iungo Omni Suite.
  * Os produtos com demonstração levam à seção deles na página /demos; os outros aparecem desativados. */
 export const menuDemos = {
   label: "Demos",
   titulo: "Demos",
   texto: "Escolha um produto para ver a demonstração.",
-  produtos: ["organizer", "collect", "engagement", "hyper", "advisor", "concierge"] as (ProdutoId | "collect")[],
+  produtos: ["organizer", "collect", "engagement", "hyper", "concierge"] as (ProdutoId | "collect")[],
   /** Link de cada produto que já tem demonstração. Produto fora desta lista fica desativado no menu. */
   links: {
     organizer: "/demos#organizer",
@@ -564,8 +527,8 @@ export const menuSuite = {
   label: "Iungo Omni Suite",
   suite: {
     titulo: "Iungo Omni Suite",
-    missao: "Seis produtos que cobrem toda a conversa com o seu cliente, do catálogo ao fechamento, do atendimento ao pós-venda.",
-    produtos: ["organizer", "collect", "engagement", "hyper", "advisor", "concierge"] as (ProdutoId | "collect")[],
+    missao: "Cinco produtos que cobrem toda a conversa com o seu cliente, do catálogo ao fechamento, do atendimento ao pós-venda.",
+    produtos: ["organizer", "collect", "engagement", "hyper", "concierge"] as (ProdutoId | "collect")[],
   },
   /** Collect: categoria definida em 05/11/2026. */
   extras: {
@@ -635,7 +598,7 @@ export const produtos: Record<ProdutoId, Produto> = {
     ],
     "diferenciais": [
       "Alimenta o Engagement com o produto certo na mensagem",
-      "Dá ao Advisor a especificação para tirar a dúvida",
+      "Dá ao Concierge a especificação para tirar a dúvida",
       "Entrega ao Concierge o catálogo da loja"
     ],
     "cta": "Organizar meu catálogo",
@@ -643,10 +606,6 @@ export const produtos: Record<ProdutoId, Produto> = {
       {
         "name": "Engagement",
         "targetId": "engagement"
-      },
-      {
-        "name": "Advisor",
-        "targetId": "advisor"
       },
       {
         "name": "Concierge",
@@ -714,7 +673,7 @@ export const produtos: Record<ProdutoId, Produto> = {
     ],
     "diferenciais": [
       "O Oraklo monta a oferta de cada mensagem",
-      "Quando o cliente responde, o Advisor ou o Concierge assume a conversa",
+      "Quando o cliente responde, o Concierge assume a conversa",
       "Começa pelas réguas de maior retorno"
     ],
     "cta": "Trazer o cliente de volta",
@@ -722,10 +681,6 @@ export const produtos: Record<ProdutoId, Produto> = {
       {
         "name": "Oraklo",
         "targetId": "hyper"
-      },
-      {
-        "name": "Advisor",
-        "targetId": "advisor"
       },
       {
         "name": "Concierge",
@@ -738,75 +693,10 @@ export const produtos: Record<ProdutoId, Produto> = {
     "icone": "engage",
     "iconeCor": "engage-vermelho"
   },
-  "advisor": {
-    "id": "advisor",
-    "name": "Advisor",
-    "category": "Atendimento e venda guiada por IA",
-    "type": "Iungo Omni Suite",
-    "headline": "Tira a dúvida em tempo real e chega no produto certo, no canal em que o cliente está.",
-    "dor": "Filtro de site não responde pergunta. Cliente sem resposta vai embora. Central de atendimento cara para dúvida simples.",
-    "passos": [
-      {
-        "n": "01",
-        "t": "Entende a pergunta",
-        "d": "Em linguagem natural, do jeito que o cliente escreve ou fala."
-      },
-      {
-        "n": "02",
-        "t": "Pergunta o que falta",
-        "d": "Faz as perguntas que levam à escolha certa."
-      },
-      {
-        "n": "03",
-        "t": "Recomenda com o porquê",
-        "d": "Compara pelo catálogo e passa para uma pessoa quando o cliente pede."
-      }
-    ],
-    "funcionalidades": [
-      "Atendimento por IA em tempo real",
-      "URA inteligente: a IA atende a ligação",
-      "Copiloto do vendedor no balcão e no televendas",
-      "Recomendação com as regras de negócio da sua empresa",
-      "Transbordo para humano com a conversa inteira"
-    ],
-    "canais": [
-      "Site",
-      "WhatsApp",
-      "Instagram",
-      "TikTok",
-      "Telefone e URA",
-      "Central de atendimento",
-      "Televendas"
-    ],
-    "diferenciais": [
-      "Lê o catálogo do Organizer",
-      "Usa o Oraklo para sugerir",
-      "Entrega o cliente decidido ao Concierge"
-    ],
-    "cta": "Responder na hora",
-    "combinaCom": [
-      {
-        "name": "Organizer",
-        "targetId": "organizer"
-      },
-      {
-        "name": "Oraklo",
-        "targetId": "hyper"
-      },
-      {
-        "name": "Concierge",
-        "targetId": "concierge"
-      }
-    ],
-    "grupo": "suite",
-    "cor": "#0078AA",
-    "icone": "advisor",
-    "iconeCor": "advisor-azul"
-  },
   "concierge": {
     "id": "concierge",
     "name": "Concierge",
-    "category": "Atendimento personalizado e fecha venda guiada por I.A",
+    "category": "Atendimento e venda por IA",
     "type": "Iungo Omni Suite",
     "headline": "Do pedido ao pagamento, do frete ao tracking, numa conversa.",
     "dor": "O pequeno negócio não tem loja online nem equipe para montar uma. O grande já tem plataforma e não quer trocar. Os dois perdem venda quando o cliente precisa mudar de tela para comprar.",
@@ -814,7 +704,7 @@ export const produtos: Record<ProdutoId, Produto> = {
       {
         "n": "01",
         "t": "Recebe o cliente decidido",
-        "d": "Venha ele do Advisor, de uma régua do Engagement ou do Gemini."
+        "d": "Venha ele de uma conversa, de uma régua do Engagement ou do Gemini."
       },
       {
         "n": "02",
@@ -846,10 +736,6 @@ export const produtos: Record<ProdutoId, Produto> = {
       {
         "name": "Organizer",
         "targetId": "organizer"
-      },
-      {
-        "name": "Advisor",
-        "targetId": "advisor"
       },
       {
         "name": "Engagement",
@@ -905,7 +791,7 @@ export const produtos: Record<ProdutoId, Produto> = {
     ],
     "diferenciais": [
       "Roda sobre o Behavior Engine",
-      "Alimenta Organizer, Engagement e Advisor",
+      "Alimenta Organizer, Engagement e Concierge",
       "Personaliza o que você já tem"
     ],
     "cta": "Personalizar minha oferta",
@@ -917,10 +803,6 @@ export const produtos: Record<ProdutoId, Produto> = {
       {
         "name": "Engagement",
         "targetId": "engagement"
-      },
-      {
-        "name": "Advisor",
-        "targetId": "advisor"
       }
     ],
     "grupo": "apoio",
@@ -1420,7 +1302,7 @@ export const paginaLegal = {
       id: "marcas",
       titulo: "Marcas",
       blocos: [
-        { p: "Iungo, Iungo Intelligence, Iungo Omni Suite e os nomes dos produtos Organizer, Collect, Oraklo, Engagement, Advisor e Concierge são marcas usadas pela Iungo." },
+        { p: "Iungo, Iungo Intelligence, Iungo Omni Suite e os nomes dos produtos Organizer, Collect, Oraklo, Engagement e Concierge são marcas usadas pela Iungo." },
         { p: "As marcas de clientes exibidas no site pertencem às empresas donas delas e aparecem com autorização." },
       ],
     },
