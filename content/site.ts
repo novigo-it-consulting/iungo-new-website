@@ -89,8 +89,8 @@ export const site = {
       solucoes: [
         { produto: "Organizer", nome: "Organizer" },
         { produto: "Collect", nome: "Collect" },
-        { produto: "Engagement", nome: "Engagement" },
         { produto: "Oraklo", nome: "Oraklo" },
+        { produto: "Engagement", nome: "Engagement" },
         { produto: "Concierge", nome: "Concierge" },
       ],
       /** Solução que já começa selecionada. Vazio = nenhuma selecionada ao carregar a página. */
@@ -105,8 +105,8 @@ export const site = {
     cards: [
       { produto: "Organizer", icone: "/media/icones/organizer.png", imagem: "/media/agentica/organizer.webp", titulo: "Catálogo pronto para a IA", texto: "Organiza, enriquece e distribui os produtos para sites, marketplaces e assistentes de IA." },
       { produto: "Collect", icone: "/media/icones/collect.png", imagem: "/media/agentica/collect.webp", titulo: "Um perfil para cada cliente", texto: "Junta loja, site, app e WhatsApp em um perfil 360, com consentimento." },
-      { produto: "Engagement", icone: "/media/icones/engagement.png", imagem: "/media/agentica/engagement.webp", titulo: "A oferta certa no momento certo", texto: "Réguas automáticas por e-mail, SMS, WhatsApp e mídias sociais, com a receita de cada campanha medida." },
       { produto: "Oraklo", icone: "/media/icones/hyper.png", imagem: "/media/agentica/hyper.webp", titulo: "Uma vitrine para cada pessoa", texto: "Vitrine, busca e ofertas montadas a partir do comportamento de cada visitante, inclusive anônimo." },
+      { produto: "Engagement", icone: "/media/icones/engagement.png", imagem: "/media/agentica/engagement.webp", titulo: "A oferta certa no momento certo", texto: "Réguas automáticas por e-mail, SMS, WhatsApp e mídias sociais, com a receita de cada campanha medida." },
       { produto: "Concierge", icone: "/media/icones/concierge.png", imagem: "/media/agentica/concierge.webp", titulo: "Da dúvida ao pós-venda na conversa", texto: "Tira dúvidas, compara opções e indica o produto que atende ao cliente, fecha o pedido com Pix e cuida do pós-venda, no site, no WhatsApp e no telefone." },
     ],
     /** Modal aberto pelo card do Organizer. */
@@ -514,7 +514,7 @@ export const menuDemos = {
   label: "Demos",
   titulo: "Demos",
   texto: "Escolha um produto para ver a demonstração.",
-  produtos: ["organizer", "collect", "engagement", "hyper", "concierge"] as (ProdutoId | "collect")[],
+  produtos: ["organizer", "collect", "hyper", "engagement", "concierge"] as (ProdutoId | "collect")[],
   /** Link de cada produto que já tem demonstração. Produto fora desta lista fica desativado no menu. */
   links: {
     organizer: "/demos#organizer",
@@ -528,7 +528,7 @@ export const menuSuite = {
   suite: {
     titulo: "Iungo Omni Suite",
     missao: "Cinco produtos que cobrem toda a conversa com o seu cliente, do catálogo ao fechamento, do atendimento ao pós-venda.",
-    produtos: ["organizer", "collect", "engagement", "hyper", "concierge"] as (ProdutoId | "collect")[],
+    produtos: ["organizer", "collect", "hyper", "engagement", "concierge"] as (ProdutoId | "collect")[],
   },
   /** Collect: categoria definida em 05/11/2026. */
   extras: {
